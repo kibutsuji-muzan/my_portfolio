@@ -1,0 +1,68 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "color": {
+    "dark": {
+      "bg-canvas": { "$value": "#0B0D10", "$type": "color" },
+      "bg-surface": { "$value": "#13161C", "$type": "color" },
+      "bg-elevated": { "$value": "#1A1F28", "$type": "color" },
+      "border-subtle": { "$value": "#262D38", "$type": "color" },
+      "border-strong": { "$value": "#384252", "$type": "color" },
+      "text-primary": { "$value": "#F3F5F8", "$type": "color" },
+      "text-secondary": { "$value": "#9AA5B4", "$type": "color" },
+      "text-muted": { "$value": "#8C97A8", "$type": "color" },
+      "accent-primary": { "$value": "#D4FF2A", "$type": "color" },
+      "accent-ink": { "$value": "#D4FF2A", "$type": "color" },
+      "accent-soft": { "$value": "#1D2610", "$type": "color" },
+      "status-ok": { "$value": "#34D399", "$type": "color" },
+      "status-warn": { "$value": "#FBBF24", "$type": "color" },
+      "status-err": { "$value": "#F87171", "$type": "color" }
+    },
+    "light": {
+      "bg-canvas": { "$value": "#F6F7F9", "$type": "color" },
+      "bg-surface": { "$value": "#FCFDFF", "$type": "color" },
+      "bg-elevated": { "$value": "#ECEFF4", "$type": "color" },
+      "border-subtle": { "$value": "#DCE1E8", "$type": "color" },
+      "border-strong": { "$value": "#B8C2CF", "$type": "color" },
+      "text-primary": { "$value": "#11141A", "$type": "color" },
+      "text-secondary": { "$value": "#4B5565", "$type": "color" },
+      "text-muted": { "$value": "#5B6576", "$type": "color" },
+      "accent-primary": { "$value": "#D4FF2A", "$type": "color" },
+      "accent-ink": { "$value": "#3B5900", "$type": "color" },
+      "accent-soft": { "$value": "#ECF5C8", "$type": "color" },
+      "status-ok": { "$value": "#047857", "$type": "color" },
+      "status-warn": { "$value": "#B45309", "$type": "color" },
+      "status-err": { "$value": "#B91C1C", "$type": "color" }
+    }
+  },
+  "typography": {
+    "font-display": { "$value": "Space Grotesk", "$type": "fontFamily" },
+    "font-sans": { "$value": "Plus Jakarta Sans", "$type": "fontFamily" },
+    "font-mono": { "$value": "JetBrains Mono", "$type": "fontFamily" }
+  },
+  "radius": {
+    "sm": { "$value": "8px", "$type": "dimension" },
+    "md": { "$value": "12px", "$type": "dimension" },
+    "lg": { "$value": "16px", "$type": "dimension" },
+    "pill": { "$value": "9999px", "$type": "dimension" }
+  },
+  "spacing": {
+    "1": { "$value": "4px", "$type": "dimension" },
+    "2": { "$value": "8px", "$type": "dimension" },
+    "3": { "$value": "12px", "$type": "dimension" },
+    "4": { "$value": "16px", "$type": "dimension" },
+    "6": { "$value": "24px", "$type": "dimension" },
+    "8": { "$value": "32px", "$type": "dimension" },
+    "12": { "$value": "48px", "$type": "dimension" },
+    "16": { "$value": "64px", "$type": "dimension" },
+    "24": { "$value": "96px", "$type": "dimension" }
+  },
+  "motion": {
+    "duration-micro": { "$value": "140ms", "$type": "duration" },
+    "duration-ui": { "$value": "240ms", "$type": "duration" },
+    "duration-reveal": { "$value": "420ms", "$type": "duration" },
+    "ease-snappy": { "$value": "cubic-bezier(0.2, 0, 0, 1)", "$type": "cubicBezier" },
+    "ease-expo": { "$value": "cubic-bezier(0.16, 1, 0.3, 1)", "$type": "cubicBezier" },
+    "spring-stiffness": { "$value": 260, "$type": "number" },
+    "spring-damping": { "$value": 24, "$type": "number" }
+  }
+}
