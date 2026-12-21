@@ -27,6 +27,7 @@ interface VoxelCharacter3DProps {
   departActive?: boolean;
   reactionPulse?: number;
   onCharacterInteract?: () => void;
+  onUnavailable?: () => void;
 }
 
 const TARGET_ANGLES: Record<CharacterViewMode, { y: number; x: number }> = {
@@ -45,6 +46,7 @@ export function VoxelCharacter3D({
   departActive = false,
   reactionPulse = 0,
   onCharacterInteract,
+  onUnavailable,
 }: VoxelCharacter3DProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const viewModeRef = useRef<CharacterViewMode>(viewMode);
@@ -56,6 +58,8 @@ export function VoxelCharacter3D({
   const departStartMsRef = useRef<number | null>(departActive ? performance.now() : null);
   const reactionStartMsRef = useRef<number | null>(null);
   const interactCbRef = useRef(onCharacterInteract);
+  const unavailableCbRef = useRef(onUnavailable);
+  unavailableCbRef.current = onUnavailable;
   const targetSnapRef = useRef<{ active: boolean; y: number; x: number }>({
     active: false,
     y: variant === "waver" ? 0.92 : TARGET_ANGLES[viewMode].y,
@@ -794,12 +798,14 @@ export function VoxelCharacter3D({
     };
   }, []);
 
+  useEffect(() => {
+    if (!webglReady || loadFailed) {
+      unavailableCbRef.current?.();
+    }
+  }, [webglReady, loadFailed]);
+
   if (!webglReady || loadFailed) {
-    return (
-      <div className="flex h-full w-full items-center justify-center rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-mono text-xs text-[var(--text-secondary)]">
-        3D character viewer unavailable on this device
-      </div>
-    );
+    return null;
   }
 
   return (

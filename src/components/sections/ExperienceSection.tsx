@@ -16,6 +16,7 @@ export function ExperienceSection({ theme = "dark" }: ExperienceSectionProps) {
   const [openIds, setOpenIds] = useState<string[]>([EXPERIENCES[0].id]);
   const [expPulse, setExpPulse] = useState(0);
   const [activeRoleIdx, setActiveRoleIdx] = useState(0);
+  const [companionUnavailable, setCompanionUnavailable] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
 
@@ -226,13 +227,15 @@ export function ExperienceSection({ theme = "dark" }: ExperienceSectionProps) {
         </div>
       </div>
 
-        {/* Sticky Timeline Explorer 3D companion with unclipped gears, lightbulb, laptop & phone */}
+        {/* Sticky Timeline Explorer 3D companion (hidden cleanly when WebGL is unavailable so no lonely pill floats) */}
+        {!companionUnavailable && (
         <div className="flex flex-col items-center overflow-visible lg:sticky lg:top-24 lg:w-[300px] lg:shrink-0">
           <SectionCompanion3D
             mode="experience"
             theme={theme}
             actionTrigger={expPulse}
             stageIndex={activeRoleIdx}
+            onUnavailable={() => setCompanionUnavailable(true)}
             ariaLabel="Timeline Explorer 3D character inspecting experience roles with gears, lightbulb, laptop, and phone"
             className="h-[260px] w-[300px] sm:h-[290px] sm:w-[340px]"
           />
@@ -240,6 +243,7 @@ export function ExperienceSection({ theme = "dark" }: ExperienceSectionProps) {
             {EXPERIENCES[activeRoleIdx]?.company}
           </span>
         </div>
+        )}
       </div>
     </section>
   );

@@ -49,6 +49,7 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
   const [bubbleIdx, setBubbleIdx] = useState(0);
   const [waverPulse, setWaverPulse] = useState(0);
   const [departActive, setDepartActive] = useState(false);
+  const [waverUnavailable, setWaverUnavailable] = useState(false);
 
   const { scrollYProgress: departScroll } = useScroll({
     target: nyayRowRef,
@@ -234,8 +235,12 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
         ref={nyayRowRef}
         className="mt-6 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12"
       >
-        {/* NyayBhakt Card (Left, 5 cols) */}
-        <SpotlightCard className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:col-span-5">
+        {/* NyayBhakt Card (Left) */}
+        <SpotlightCard
+          className={`rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 ${
+            waverUnavailable ? "lg:col-span-6" : "lg:col-span-5"
+          }`}
+        >
           <article className="flex h-full flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -319,7 +324,8 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
           </article>
         </SpotlightCard>
 
-        {/* Middle Waving Character + Departure Portal overlapping freely over website */}
+        {/* Middle Waving Character + Departure Portal (collapses cleanly when WebGL is unavailable) */}
+        {!waverUnavailable && (
         <div className="relative z-30 flex min-h-[320px] flex-col items-center justify-end overflow-visible lg:col-span-2 lg:min-h-[400px]">
           <motion.div
             initial={reduce ? false : { x: "-42vw", opacity: 0 }}
@@ -369,6 +375,7 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
                 sequenceActive={waverSeqActive}
                 departActive={departActive}
                 reactionPulse={waverPulse}
+                onUnavailable={() => setWaverUnavailable(true)}
               />
             </div>
 
@@ -382,9 +389,14 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
             )}
           </motion.div>
         </div>
+        )}
 
-        {/* AnsarOud Card (Right, 5 cols) */}
-        <SpotlightCard className="rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 sm:p-8 lg:col-span-5">
+        {/* AnsarOud Card (Right) */}
+        <SpotlightCard
+          className={`rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 sm:p-8 ${
+            waverUnavailable ? "lg:col-span-6" : "lg:col-span-5"
+          }`}
+        >
           <article className="flex h-full flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -540,7 +552,7 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
           >
             <motion.div
               key="project-modal-panel"
@@ -552,7 +564,7 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-2xl sm:p-8"
+              className="isolate max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>

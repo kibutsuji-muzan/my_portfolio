@@ -97,12 +97,12 @@ export function ServicesSection({ theme = "dark", onRequestService }: ServicesSe
             <motion.article
               key={svc.id}
               onMouseEnter={() => setHoveredIdx(idx)}
-              initial={reduce ? false : { opacity: 0, y: 16 }}
+              initial={reduce ? false : { opacity: 0.01, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
-                duration: 0.4,
-                delay: idx * 0.05,
+                duration: 0.24,
+                delay: idx * 0.03,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className={`${spanClass} flex flex-col`}

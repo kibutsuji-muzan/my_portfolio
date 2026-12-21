@@ -44,6 +44,7 @@ interface SectionCompanion3DProps {
   accentHex?: number;
   ariaLabel?: string;
   className?: string;
+  onUnavailable?: () => void;
 }
 
 const CAMERA_BY_MODE: Record<CompanionMode, { x: number; y: number; z: number }> = {
@@ -64,6 +65,7 @@ export function SectionCompanion3D({
   accentHex = 0xe03a33,
   ariaLabel,
   className = "h-[300px] w-[360px]",
+  onUnavailable,
 }: SectionCompanion3DProps) {
   const outerRef = useRef<HTMLDivElement>(null);
   const canvasMountRef = useRef<HTMLDivElement>(null);
@@ -515,6 +517,15 @@ export function SectionCompanion3D({
     pulseStartRef.current = performance.now();
     playSfx(mode === "process" || mode === "achievements" ? "snap" : "click");
   };
+
+  const unavailableCbRef = useRef(onUnavailable);
+  unavailableCbRef.current = onUnavailable;
+
+  useEffect(() => {
+    if (!webglReady) {
+      unavailableCbRef.current?.();
+    }
+  }, [webglReady]);
 
   if (!webglReady) return null;
 

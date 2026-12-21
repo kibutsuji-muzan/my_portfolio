@@ -75,7 +75,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "NyayBhakt",
     category: "Flutter + Offline Legal OS",
     summary:
-      "Offline-first Indian Bare Acts mobile app and Chamber OS workspace indexing 18,869+ statutes with instant IPC-to-BNS crosswalks and sub-millisecond SQLite FTS5 search.",
+      "Search 18,869+ Indian legal statutes instantly with zero internet connection—built for courtroom reliability with Flutter and SQLite FTS5.",
     architecture:
       "Local-first Flutter and SQLite FTS5 WAL engine engineered for zero-reception courtroom use, paired with deterministic IPC/CrPC/IEA to BNS/BNSS/BSA statutory crosswalks and Chamber OS matter tracking.",
     highlights: ["18,869+ offline statutes", "SQLite FTS5 search", "IPC to BNS converter"],
@@ -194,7 +194,7 @@ export interface ExperienceItem {
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "onlinedekho",
-    period: "Senior Role",
+    period: "Senior Developer · Production Apps",
     role: "Senior Developer",
     company: "OnlineDekho",
     location: "India",
@@ -236,7 +236,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "education-btech",
     period: "Education",
-    role: "Bachelor of Technology (B.Tech) - Incomplete",
+    role: "Bachelor of Technology (B.Tech Coursework)",
     company: "Self-Directed Engineering",
     location: "Lucknow, Uttar Pradesh",
     summary:

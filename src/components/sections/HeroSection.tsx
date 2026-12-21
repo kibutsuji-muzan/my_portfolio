@@ -44,6 +44,7 @@ export function HeroSection({
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const [quipIndex, setQuipIndex] = useState<number | null>(null);
+  const [charUnavailable, setCharUnavailable] = useState(false);
   const activeMeta =
     VIEW_MODES.find((v) => v.id === viewMode) || VIEW_MODES[0];
 
@@ -108,8 +109,8 @@ export function HeroSection({
               Building scalable apps, packages, and APIs.
             </ShadowText>
 
-            <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              Focused on Flutter architecture, Python solutions, REST APIs, Next.js web builds, and practical AI-integrated products.
+            <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+              From idea to production app, I help founders build reliable Flutter mobile apps, web platforms, and backend APIs.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -132,7 +133,8 @@ export function HeroSection({
             </div>
           </motion.div>
 
-          {/* 3D Character View Bar */}
+          {/* 3D Character View Bar (hidden cleanly when WebGL is unavailable) */}
+          {!charUnavailable && (
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -173,6 +175,7 @@ export function HeroSection({
               <AnimateNumber value={activeMeta.tris} className="text-[var(--accent-ink)]" /> tris | Drag model to spin
             </span>
           </motion.div>
+          )}
         </div>
 
         {/* Right Column: Static Lamp, TV & Floating Chips stay anchored while ONLY the 3D Character walks off on scroll */}
@@ -317,6 +320,7 @@ export function HeroSection({
           </motion.a>
 
           {/* Moving Layer: ONLY the 3D character, its floor shadow, and its tap quip bubble walk off on scroll */}
+          {!charUnavailable && (
           <motion.div
             style={reduce ? undefined : { x: walkOutX, opacity: walkOutOpacity }}
             className="relative z-10 h-full w-full"
@@ -349,9 +353,11 @@ export function HeroSection({
                 variant="hero"
                 scrollProgress={smoothScroll}
                 onCharacterInteract={handleHeroCharacterTap}
+                onUnavailable={() => setCharUnavailable(true)}
               />
             </div>
           </motion.div>
+          )}
         </div>
       </div>
     </section>

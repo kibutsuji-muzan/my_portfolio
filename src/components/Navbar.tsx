@@ -22,7 +22,7 @@ const SHORT_LABELS: Record<string, string> = {
   services: "Services",
   process: "Process",
   github: "GitHub",
-  achievements: "Awards",
+  achievements: "Achievements",
   contact: "Contact",
 };
 

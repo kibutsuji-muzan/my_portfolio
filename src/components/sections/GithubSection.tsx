@@ -11,6 +11,18 @@ import { ShadowText } from "@/components/kokonutui/shadow-text";
 import ActivityTerrain from "@/components/kokonutui/activity-terrain";
 import { playSfx } from "@/lib/sfx";
 
+const REPO_DESCRIPTIONS: Record<string, string> = {
+  story_editor: "Reusable Flutter package for story creation, text overlays, and Matrix4 gestures.",
+  wallzify: "Performance-focused Flutter wallpaper app with cached grid browsing.",
+  onlinedekhovendor_ios_flutter: "Production Flutter vendor mobile client built for OnlineDekho.",
+  matrix_gesture_detector: "Dart gesture detector mapping pan, zoom, and rotation to Matrix4.",
+  excez_print_django: "Django backend powering printing orders, uploads, and booking workflows.",
+  "personalised-learning-system": "Python backend for adaptive learning paths and recommendation logic.",
+  "demo-ansaroud": "Web storefront and catalog experience for AnsarOud perfumery.",
+  "demo-ansaroud-api": "REST API serving AnsarOud product catalogs and discovery bundles.",
+  scarveskingdom: "Full-stack e-commerce storefront for apparel and catalog management.",
+};
+
 const LANG_HEX: Record<string, number> = {
   All: 0xe03a33,
   Dart: 0x38bdf8,
@@ -72,6 +84,9 @@ export function GithubSection({ theme = "dark" }: GithubSectionProps) {
 
   const languages = data?.languages ?? [];
   const totalLangRepos = languages.reduce((acc, l) => acc + l.count, 0) || 1;
+  const activeDaysCount = data?.contributions?.days
+    ? data.contributions.days.filter((d) => d > 0).length
+    : 0;
 
   return (
     <section className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-12 lg:py-14">
@@ -162,26 +177,26 @@ export function GithubSection({ theme = "dark" }: GithubSectionProps) {
           <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-[var(--border-subtle)] pb-5">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                Contributions (52w)
+              </span>
+              <div className="mt-1 font-display text-3xl font-bold text-[var(--accent-ink)]">
+                {loading ? "—" : <AnimateNumber value={data?.contributions?.total ?? 0} />}
+              </div>
+            </div>
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                Active Days
+              </span>
+              <div className="mt-1 font-display text-3xl font-bold text-[var(--text-primary)]">
+                {loading ? "—" : <AnimateNumber value={activeDaysCount} />}
+              </div>
+            </div>
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 Public Repos
               </span>
               <div className="mt-1 font-display text-3xl font-bold text-[var(--text-primary)]">
-                <AnimateNumber value={data?.profile.publicRepos ?? 16} />
-              </div>
-            </div>
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                Stars
-              </span>
-              <div className="mt-1 font-display text-3xl font-bold text-[var(--accent-ink)]">
-                <AnimateNumber value={data?.totalStars ?? 3} />
-              </div>
-            </div>
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                Followers
-              </span>
-              <div className="mt-1 font-display text-3xl font-bold text-[var(--text-primary)]">
-                <AnimateNumber value={data?.profile.followers ?? 1} />
+                {loading ? "—" : <AnimateNumber value={data?.profile.publicRepos ?? 0} />}
               </div>
             </div>
           </div>
@@ -215,39 +230,47 @@ export function GithubSection({ theme = "dark" }: GithubSectionProps) {
             </div>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => {
-                  playSfx("click");
-                  setGhPulse((p) => p + 1);
-                  setSelectedLang("All");
-                }}
-                className={`rounded-full px-3 py-1 font-mono text-[11px] ${
-                  selectedLang === "All"
-                    ? "bg-[var(--accent-primary)] font-semibold text-[var(--accent-on-primary)]"
-                    : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
-                }`}
-              >
-                All ({repos.length})
-              </button>
-              {languages.map((lang) => (
-                <button
-                  key={lang.name}
-                  type="button"
-                  onClick={() => {
-                    playSfx("click");
-                    setGhPulse((p) => p + 1);
-                    setSelectedLang(lang.name);
-                  }}
-                  className={`rounded-full px-3 py-1 font-mono text-[11px] ${
-                    selectedLang === lang.name
-                      ? "bg-[var(--accent-primary)] font-semibold text-[var(--accent-on-primary)]"
-                      : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
-                  }`}
-                >
-                  {lang.name} ({lang.count})
-                </button>
-              ))}
+              {loading ? (
+                <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                  Loading language breakdown…
+                </span>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSfx("click");
+                      setGhPulse((p) => p + 1);
+                      setSelectedLang("All");
+                    }}
+                    className={`rounded-full px-3 py-1 font-mono text-[11px] ${
+                      selectedLang === "All"
+                        ? "bg-[var(--accent-primary)] font-semibold text-[var(--accent-on-primary)]"
+                        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    All ({repos.length})
+                  </button>
+                  {languages.map((lang) => (
+                    <button
+                      key={lang.name}
+                      type="button"
+                      onClick={() => {
+                        playSfx("click");
+                        setGhPulse((p) => p + 1);
+                        setSelectedLang(lang.name);
+                      }}
+                      className={`rounded-full px-3 py-1 font-mono text-[11px] ${
+                        selectedLang === lang.name
+                          ? "bg-[var(--accent-primary)] font-semibold text-[var(--accent-on-primary)]"
+                          : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
+                      }`}
+                    >
+                      {lang.name} ({lang.count})
+                    </button>
+                  ))}
+                </>
+              )}
             </div>
           </div>
 
@@ -298,7 +321,7 @@ export function GithubSection({ theme = "dark" }: GithubSectionProps) {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-mono text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-ink)]"
                       >
-                        <span className="break-all">{repo.name}</span>
+                        <span className="min-w-0 break-words [overflow-wrap:anywhere]">{repo.name.replaceAll("_", "_\u200B")}</span>
                         <ArrowUpRight size={13} className="shrink-0" />
                       </a>
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--accent-ink)]">
@@ -308,7 +331,9 @@ export function GithubSection({ theme = "dark" }: GithubSectionProps) {
                     </div>
 
                     <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                      {repo.description || `Public ${repo.language || "software"} repository by Kaifi Ansari.`}
+                      {repo.description ||
+                        REPO_DESCRIPTIONS[repo.name] ||
+                        `Open-source ${repo.language || "software"} project.`}
                     </p>
                   </div>
 
