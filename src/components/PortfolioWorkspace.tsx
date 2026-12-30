@@ -5,11 +5,10 @@ import { MotionConfig } from "motion/react";
 import { Navbar } from "./Navbar";
 import { CommandPalette } from "./motion/CommandPalette";
 import { SectionRail } from "./motion/SectionRail";
+import { SnapBounceSection } from "./motion/SnapBounceSection";
+import { WatercolourBackdrop } from "./motion/WatercolourBackdrop";
 import type { CharacterViewMode } from "./motion/VoxelCharacter3D";
-import {
-  PortalStage3D,
-  type StackInteractionSignal,
-} from "./motion/PortalStage3D";
+import type { StackInteractionSignal } from "./motion/PortalStage3D";
 import { setSfxEnabled, STORAGE_SFX_KEY } from "@/lib/sfx";
 import type { ServiceItem } from "@/data/portfolio";
 import { HeroSection } from "./sections/HeroSection";
@@ -116,7 +115,11 @@ export function PortfolioWorkspace() {
         />
 
         <main className="w-full overflow-x-clip">
-          <div id="hero" className="scroll-mt-[68px] snap-start">
+          <SnapBounceSection
+            id="hero"
+            mountAnimate
+            backgroundSlot={<WatercolourBackdrop theme={theme} />}
+          >
             <HeroSection
               theme={theme}
               onSetTheme={setThemeMode}
@@ -124,54 +127,63 @@ export function PortfolioWorkspace() {
               onChangeViewMode={setCharacterView}
               onOpenPalette={() => setPaletteOpen(true)}
             />
-          </div>
-          <div id="projects" className="scroll-mt-[68px] snap-start">
+          </SnapBounceSection>
+
+          <SnapBounceSection id="projects">
             <ProjectsSection theme={theme} />
-          </div>
+          </SnapBounceSection>
 
-          <div id="about" className="scroll-mt-[68px] snap-start">
-            <AboutSection />
-          </div>
+          <SnapBounceSection id="about">
+            <AboutSection theme={theme} stackSignal={stackSignal} />
+          </SnapBounceSection>
 
-          <PortalStage3D mode="arrival" theme={theme} stackSignal={stackSignal} />
-
-          <div id="stack" className="scroll-mt-[68px] snap-start">
+          <SnapBounceSection id="stack">
             <StackSection onInteract={handleStackInteract} />
-          </div>
-          <div id="experience" className="scroll-mt-[68px] snap-start">
-            <ExperienceSection theme={theme} />
-          </div>
-          <div id="services" className="scroll-mt-[68px] snap-start">
-            <ServicesSection theme={theme} onRequestService={handleRequestService} />
-          </div>
-          <div id="process" className="scroll-mt-[68px] snap-start">
-            <ProcessSection theme={theme} />
-          </div>
-          <div id="github" className="scroll-mt-[68px] snap-start">
-            <GithubSection theme={theme} />
-          </div>
-          <div id="achievements" className="scroll-mt-[68px] snap-start">
-            <AchievementsSection theme={theme} />
-          </div>
-          <div id="contact" className="scroll-mt-[68px] snap-start">
-            <ContactSection theme={theme} prefillBrief={prefillBrief} />
-          </div>
-        </main>
+          </SnapBounceSection>
 
-        <footer className="mx-auto max-w-[1320px] border-t border-[var(--border-subtle)] px-4 py-10 sm:px-6 lg:px-12">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="text-sm text-[var(--text-muted)]">
-              Kaifi Ansari. Built with Next.js, Three.js, Motion, and live GitHub telemetry.
-            </p>
-            <button
-              type="button"
-              onClick={() => setPaletteOpen(true)}
-              className="font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--accent-ink)]"
-            >
-              Press Cmd+K for quick navigation
-            </button>
-          </div>
-        </footer>
+          <SnapBounceSection id="experience">
+            <ExperienceSection theme={theme} />
+          </SnapBounceSection>
+
+          <SnapBounceSection id="services">
+            <ServicesSection theme={theme} onRequestService={handleRequestService} />
+          </SnapBounceSection>
+
+          <SnapBounceSection id="process">
+            <ProcessSection theme={theme} />
+          </SnapBounceSection>
+
+          <SnapBounceSection id="github">
+            <GithubSection theme={theme} />
+          </SnapBounceSection>
+
+          <SnapBounceSection id="achievements">
+            <AchievementsSection theme={theme} />
+          </SnapBounceSection>
+
+          <SnapBounceSection
+            id="contact"
+            className="border-b-0"
+            bottomSlot={
+              <footer className="mx-auto w-full max-w-[1320px] shrink-0 border-t border-[var(--border-subtle)] px-4 pt-3 pb-1 sm:px-6 lg:px-12">
+                <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Kaifi Ansari. Built with Next.js, Three.js, Motion, and live GitHub telemetry.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setPaletteOpen(true)}
+                    className="font-mono text-[11px] text-[var(--text-secondary)] hover:text-[var(--accent-ink)]"
+                  >
+                    Press Cmd+K for quick navigation
+                  </button>
+                </div>
+              </footer>
+            }
+          >
+            <ContactSection theme={theme} prefillBrief={prefillBrief} />
+          </SnapBounceSection>
+        </main>
 
         <CommandPalette
           open={paletteOpen}

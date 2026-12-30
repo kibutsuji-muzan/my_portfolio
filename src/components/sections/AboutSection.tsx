@@ -6,18 +6,27 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { PROFILE } from "@/data/portfolio";
 import { ShadowText } from "@/components/kokonutui/shadow-text";
+import {
+  PortalStage3D,
+  type StackInteractionSignal,
+} from "@/components/motion/PortalStage3D";
 import { playSfx } from "@/lib/sfx";
 
-export function AboutSection() {
+interface AboutSectionProps {
+  theme: "dark" | "light";
+  stackSignal: StackInteractionSignal;
+}
+
+export function AboutSection({ theme, stackSignal }: AboutSectionProps) {
   const [photoMode, setPhotoMode] = useState<"portrait" | "desk">("portrait");
   const reduce = useReducedMotion();
 
   return (
-    <section className="mx-auto max-w-[1320px] px-4 pt-16 pb-4 sm:px-6 lg:px-12 lg:pt-24 lg:pb-6">
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
+    <section className="mx-auto w-full max-w-[1320px] px-4 py-2 sm:px-6 lg:px-12">
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[270px_minmax(0,1fr)_420px] lg:gap-7">
+        <div>
           <div className="overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <div className="relative h-[300px] w-full overflow-hidden sm:h-[340px] lg:h-[390px]">
               <Image
                 src={
                   photoMode === "portrait"
@@ -35,7 +44,7 @@ export function AboutSection() {
               />
             </div>
 
-            <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-4 py-3">
+            <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-3.5 py-2.5">
               <span className="font-mono text-xs text-[var(--text-secondary)]">
                 {photoMode === "portrait" ? PROFILE.name : "Workstation"}
               </span>
@@ -45,9 +54,9 @@ export function AboutSection() {
                     key={mode}
                     type="button"
                     onClick={() => setPhotoMode(mode)}
-                    className={`rounded-full px-3 py-1 font-mono text-[11px] transition-colors ${
+                    className={`rounded-full px-3 py-0.5 font-mono text-[11px] transition-colors ${
                       photoMode === mode
-                        ? "bg-[var(--accent-primary)] text-[var(--accent-on-primary)] font-semibold"
+                        ? "bg-[var(--accent-primary)] font-semibold text-[var(--accent-on-primary)]"
                         : "bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -60,60 +69,70 @@ export function AboutSection() {
         </div>
 
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
+          initial={reduce ? false : { opacity: 0.9, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-7"
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="min-w-0"
         >
           <ShadowText
             as="h2"
             reach={0.48}
-            className="font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+            className="font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl"
           >
             About Me
           </ShadowText>
 
-          <p className="mt-5 font-display text-xl font-semibold leading-snug text-[var(--accent-ink)] sm:text-2xl">
+          <p className="mt-3 font-display text-lg font-semibold leading-snug text-[var(--accent-ink)] sm:text-xl">
             Cross-platform engineer building scalable Flutter apps, reusable packages, and backend APIs.
           </p>
 
-          <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {PROFILE.summary} Based in {PROFILE.location}, seeking impactful roles across Flutter, Python, Backend, AI, and Software Engineering.
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <a
               href="/KaifiAnsari_Resume.pdf"
               download="KaifiAnsari_Resume.pdf"
               onClick={() => playSfx("snap")}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 font-mono text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)] active:scale-[0.98]"
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 font-mono text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)] active:scale-[0.98]"
             >
               <span>Download Resume PDF</span>
               <ArrowUpRight size={14} weight="bold" />
             </a>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-              <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
-                Reusable Package Architecture
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <h3 className="font-display text-base font-semibold text-[var(--text-primary)]">
+                Package Architecture
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Focused on clean state management, plugin hooks, and modular Flutter packages built for real product teams.
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Clean state management, plugin hooks, and modular Flutter packages for real teams.
               </p>
             </div>
 
-            <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-              <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
-                Full-Stack &amp; API Delivery
+            <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <h3 className="font-display text-base font-semibold text-[var(--text-primary)]">
+                Full-Stack &amp; APIs
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Bridging mobile apps and Next.js interfaces with Python, Laravel, and authenticated REST APIs in startup cycles.
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Bridging mobile apps and Next.js with Python, Laravel, and authenticated REST APIs.
               </p>
             </div>
           </div>
         </motion.div>
+
+        {/* Integrated Portal Arrival 3D stage (keeps #about self-contained within one viewport slide) */}
+        <div className="relative flex h-[320px] items-center justify-center overflow-visible sm:h-[360px] lg:h-[450px]">
+          <PortalStage3D
+            mode="arrival"
+            theme={theme}
+            stackSignal={stackSignal}
+            className="pointer-events-none relative h-full w-full"
+          />
+        </div>
       </div>
     </section>
   );

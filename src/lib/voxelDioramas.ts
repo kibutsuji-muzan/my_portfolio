@@ -349,9 +349,9 @@ export function createStudioDeskDiorama(): DioramaHandle {
   const darkMetal = mat(0x1f2633, { roughness: 0.45, metalness: 0.35 });
   const chairFabric = mat(0x334155, { roughness: 0.78 });
 
-  // Desk placed cleanly right in front-right of the seated character chair!
+  // Desk pulled tight next to chair so portal, character, laptop, phone, books & lamp compose uncropped
   const desk = new THREE.Group();
-  desk.position.set(0.88, 0, 0.25);
+  desk.position.set(0.76, 0, 0.22);
   desk.rotation.y = -0.35;
 
   const tableTopY = 0.68;
@@ -408,9 +408,9 @@ export function createStudioDeskDiorama(): DioramaHandle {
   desk.add(lampShade);
   root.add(desk);
 
-  // Voxel Chair centered directly under character (`x = 0`) so he SITS on the chair cleanly!
+  // Voxel Chair tucked slightly back so walking character clears the seat before sitting down
   const chair = new THREE.Group();
-  chair.position.set(0, 0, -0.08);
+  chair.position.set(0, 0, -0.14);
   chair.rotation.y = 0.28;
   chair.add(box(0.62, 0.08, 0.58, chairFabric, 0, 0.44, 0));
   chair.add(box(0.62, 0.66, 0.09, chairFabric, 0, 0.78, -0.25));

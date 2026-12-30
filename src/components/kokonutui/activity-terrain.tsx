@@ -843,17 +843,17 @@ export default function ActivityTerrain({
         className
       )}
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 p-5 pb-0">
+      <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-3 pb-0">
         <div className="min-w-0">
           <p className="font-display text-sm font-semibold text-[var(--text-primary)]">{title}</p>
           <p
             aria-live="polite"
-            className="mt-0.5 truncate font-mono text-xs text-[var(--text-secondary)] tabular-nums"
+            className="mt-0.5 truncate font-mono text-[11px] text-[var(--text-secondary)] tabular-nums"
           >
             {readout}
           </p>
         </div>
-        <div className="flex shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-0.5 font-mono text-xs">
+        <div className="flex shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-0.5 font-mono text-[11px]">
           {(
             [
               ["Flat", true],
@@ -863,7 +863,7 @@ export default function ActivityTerrain({
             <button
               aria-pressed={flat === value}
               className={cn(
-                "rounded-full px-3 py-1 font-medium outline-none transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]",
+                "rounded-full px-2.5 py-0.5 font-medium outline-none transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)]",
                 flat === value
                   ? "bg-[var(--accent-primary)] text-[var(--accent-on-primary)] shadow-sm"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -881,7 +881,7 @@ export default function ActivityTerrain({
       <canvas
         aria-label={`${title}: ${total.toLocaleString("en-US")} contributions over ${weeks} weeks. Use the arrow keys to read each day.`}
         className={cn(
-          "block h-64 w-full touch-pan-y rounded-b-[16px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)] focus-visible:ring-inset sm:h-72",
+          "block h-36 w-full touch-pan-y rounded-b-[16px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ink)] focus-visible:ring-inset sm:h-[146px]",
           dragging ? "cursor-grabbing" : "cursor-grab"
         )}
         onBlur={() => {
@@ -902,7 +902,7 @@ export default function ActivityTerrain({
         tabIndex={0}
       />
 
-      <div className="flex items-center justify-end gap-1 px-5 pb-4 font-mono text-[11px] text-[var(--text-muted)]">
+      <div className="flex items-center justify-end gap-1 px-4 pb-2.5 font-mono text-[10px] text-[var(--text-muted)]">
         <span className="mr-1">Less</span>
         {[0, 1, 2, 3, 4].map((level) => (
           <span

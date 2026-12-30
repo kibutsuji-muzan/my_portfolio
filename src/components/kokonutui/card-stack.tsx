@@ -657,7 +657,7 @@ export default function CardStack({
       >
         <section
           aria-label="Card deck. Drag a card away or use the arrow keys to cycle."
-          className="relative aspect-[4/5] w-[min(16rem,calc(100%-5rem))]"
+          className="relative aspect-[4/5] w-[min(14rem,calc(100%-4rem))]"
           // The details view is modal: nothing behind it takes focus.
           inert={Boolean(open)}
         >

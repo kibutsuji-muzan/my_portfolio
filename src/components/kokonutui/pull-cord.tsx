@@ -534,11 +534,11 @@ export default function PullCord({
       </svg>
 
       {isFloating ? (
-        <div className="pointer-events-none absolute top-[186px] left-[204px] flex flex-col items-start whitespace-nowrap">
-          <span className="font-mono text-[10px] font-medium tracking-[0.04em] text-[var(--text-secondary)]">
+        <div className="pointer-events-none absolute top-[184px] left-[204px] flex flex-col items-start whitespace-nowrap rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]/82 px-2.5 py-1 backdrop-blur-sm">
+          <span className="font-mono text-[10px] font-medium tracking-[0.04em] text-[var(--text-primary)]">
             {statusText ?? (checked ? "Light mode" : "Dark mode")}
           </span>
-          <span className="font-mono text-[9px] text-[var(--text-muted)]">
+          <span className="font-mono text-[9px] text-[var(--text-secondary)]">
             pull cord
           </span>
         </div>

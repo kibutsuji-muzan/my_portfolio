@@ -436,12 +436,14 @@ export function VoxelCharacter3D({
         const w = Math.max(100, entry.contentRect.width);
         const h = Math.max(100, entry.contentRect.height);
         camera.aspect = w / h;
-        // Generous camera headroom so raised hands, arms, sneakers, and portal ribbons never crop
-        const baseZ = variantRef.current === "waver" ? 4.25 : 3.95;
-        camera.position.y = variantRef.current === "waver" ? 0.08 : 0.02;
+        // Tight uncropped framing so characters fill their lane cleanly without clipping hands, feet, or portal ribbons
+        const isWaver = variantRef.current === "waver";
+        const baseZ = isWaver ? 3.35 : 3.45;
+        const minAspect = isWaver ? 0.72 : 0.92;
+        camera.position.y = isWaver ? 0.06 : 0.02;
         camera.position.z =
-          camera.aspect < 0.96
-            ? baseZ * (0.96 / Math.max(camera.aspect, 0.56))
+          camera.aspect < minAspect
+            ? baseZ * (minAspect / Math.max(camera.aspect, 0.52))
             : baseZ;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);

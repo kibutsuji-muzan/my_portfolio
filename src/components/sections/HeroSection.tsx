@@ -74,15 +74,10 @@ export function HeroSection({
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[100dvh] overflow-hidden border-b border-[var(--border-subtle)] pt-[68px]"
+      className="relative w-full overflow-x-clip"
     >
-      <div
-        aria-hidden="true"
-        className="dot-grid-canvas pointer-events-none absolute inset-0 opacity-25"
-      />
-
       {/* Split Hero: Editorial Content Left + Interactive 3D Character & Hanging Theme Pull-Cord Right */}
-      <div className="relative z-10 mx-auto grid min-h-[calc(100dvh-68px)] max-w-[1320px] grid-cols-1 items-center gap-8 px-4 pt-6 pb-12 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-8">
+      <div className="relative z-10 mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-6 px-4 py-2 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-12">
         {/* Left Column: Editorial Copy, CTAs & 3D View Controls */}
         <div className="flex flex-col items-start text-left lg:col-span-6">
           <motion.div
@@ -113,7 +108,7 @@ export function HeroSection({
               From idea to production app, I help founders build reliable Flutter mobile apps, web platforms, and backend APIs.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <a
                 href="#projects"
                 className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent-primary)] px-6 text-sm font-semibold text-[var(--accent-on-primary)] transition-transform duration-150 hover:brightness-95 active:scale-[0.98]"
@@ -139,7 +134,7 @@ export function HeroSection({
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 flex flex-wrap items-center gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-3 py-2 shadow-xl"
+            className="mt-6 flex flex-wrap items-center gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-3 py-1.5 shadow-xl"
           >
             <div className="flex items-center gap-1" role="group" aria-label="3D character view mode">
               {VIEW_MODES.map((item) => {
@@ -178,10 +173,10 @@ export function HeroSection({
           )}
         </div>
 
-        {/* Right Column: Static Lamp, TV & Floating Chips stay anchored while ONLY the 3D Character walks off on scroll */}
-        <div className="relative h-[500px] w-full sm:h-[580px] lg:col-span-6 lg:h-[660px]">
+        {/* Right Column: Static Lamp & Floating Chips stay anchored while ONLY the 3D Character walks off on scroll */}
+        <div className="relative h-[430px] w-full sm:h-[500px] lg:col-span-6 lg:h-[590px]">
           {/* Hanging Kokonut Pull-Cord lamp directly above Kaifi's 3D character head to switch Light / Dark mode */}
-          <div className="pointer-events-none absolute -top-2 left-1/2 z-30 -translate-x-1/2 scale-[0.72] origin-top sm:scale-[0.8] lg:-top-6 lg:scale-[0.82]">
+          <div className="pointer-events-none absolute -top-2 left-1/2 z-30 -translate-x-1/2 scale-[0.68] origin-top sm:scale-[0.74] lg:-top-5 lg:scale-[0.76]">
             <PullCord
               variant="floating"
               checked={theme === "dark"}
@@ -192,80 +187,6 @@ export function HeroSection({
               label="Toggle dark mode lamp"
               statusText={theme === "dark" ? "Lamp on · Dark" : "Lamp off · Light"}
             />
-          </div>
-
-          {/* Static Retro-Modern Studio TV standing behind Kaifi — stays in place when he walks off */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-[112px] left-1/2 z-[2] hidden -translate-x-1/2 flex-col items-center sm:flex"
-          >
-            {/* TV Cabinet */}
-            <div className="relative flex w-[310px] items-stretch gap-2.5 rounded-[18px] border-[3px] border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.48)] lg:w-[344px]">
-              {/* Recessed CRT / Studio Phosphor Screen */}
-              <div className="relative h-[182px] flex-1 overflow-hidden rounded-[10px] border border-[#050403] bg-[#0D0A09] p-3.5 shadow-[inset_0_0_24px_rgba(0,0,0,0.85)] lg:h-[196px]">
-                {/* Subtle scanline texture */}
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      "repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(255,255,255,0.08) 2px, rgba(255,255,255,0.08) 3px)",
-                  }}
-                />
-                {/* Screen content revealed cleanly when character walks off */}
-                <div className="relative flex h-full flex-col justify-between font-mono text-[10px]">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-1.5 text-[9px] tracking-[0.1em]">
-                    <span className="text-[#F2635B]">CH 01 · KAIFI.DEV</span>
-                    <span className="flex items-center gap-1 text-[#34D399]">
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34D399]" />
-                      LIVE
-                    </span>
-                  </div>
-
-                  <div className="space-y-1.5 text-[10px] leading-tight text-[#C6B7A6]">
-                    <div className="text-[#F7F1E8]">$ flutter build --release</div>
-                    <div className="text-[#34D399]">✓ NyayBhakt · 18,869 statutes</div>
-                    <div className="text-[#F5B841]">✓ AnsarOud · Web + Flutter</div>
-                    <div className="text-[#C6B7A6]">✓ pkg story_editor.dart</div>
-                    <div className="flex items-center gap-1 pt-0.5 text-[#F2635B]">
-                      <span>&gt; Ready to ship</span>
-                      <span className="inline-block h-2.5 w-1.5 animate-pulse bg-[#E03A33]" />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-white/10 pt-1 text-[9px] text-[#A3927F]">
-                    <span>Lucknow, IN</span>
-                    <span>Dart · Python · Next</span>
-                  </div>
-                </div>
-                {/* Soft glass glare */}
-                <div
-                  className="pointer-events-none absolute -top-10 -left-10 h-24 w-[140%] -rotate-12 bg-white/[0.04]"
-                />
-              </div>
-
-              {/* Right Bezel Speaker Grille & Mini Knobs */}
-              <div className="flex w-7 flex-col items-center justify-between py-2">
-                <div className="flex flex-col gap-1.5">
-                  <span className="h-4 w-4 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]" />
-                  <span className="h-4 w-4 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]" />
-                </div>
-                <div className="flex w-full flex-col gap-1 px-0.5">
-                  {[0, 1, 2, 3, 4, 5].map((i) => (
-                    <span
-                      key={i}
-                      className="h-[2px] w-full rounded-full bg-[var(--border-strong)]/80"
-                    />
-                  ))}
-                </div>
-                <span className="h-2 w-2 rounded-full bg-[var(--accent-primary)] shadow-[0_0_8px_rgba(224,58,51,0.8)]" />
-              </div>
-            </div>
-
-            {/* Stand Neck & Angled Legs */}
-            <div className="flex w-[240px] items-start justify-between px-4 lg:w-[270px]">
-              <div className="h-6 w-3 -rotate-12 rounded-b-sm bg-[var(--border-strong)]" />
-              <div className="h-6 w-3 rotate-12 rounded-b-sm bg-[var(--border-strong)]" />
-            </div>
           </div>
 
           {/* Floating dev status & project shortcut chips framing the TV & character (stationary on scroll) */}

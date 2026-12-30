@@ -48,12 +48,12 @@ interface SectionCompanion3DProps {
 }
 
 const CAMERA_BY_MODE: Record<CompanionMode, { x: number; y: number; z: number }> = {
-  // Generous unclipped framing so rotating gears, laptops, phones, boxes, monitor, arms & feet never crop
-  experience: { x: -0.04, y: 0.1, z: 5.4 },
-  services: { x: -0.2, y: 0.02, z: 4.95 },
-  process: { x: 0.06, y: 0.06, z: 5.2 },
-  github: { x: 0.0, y: 0.02, z: 5.55 },
-  achievements: { x: -0.02, y: 0.24, z: 5.1 },
+  // Fitted uncropped framing so character + props fill their slot prominently without clipping
+  experience: { x: -0.04, y: 0.08, z: 3.95 },
+  services: { x: -0.14, y: 0.04, z: 3.65 },
+  process: { x: 0.04, y: 0.06, z: 3.9 },
+  github: { x: 0.0, y: 0.14, z: 4.55 },
+  achievements: { x: -0.02, y: 0.34, z: 4.6 },
 };
 
 export function SectionCompanion3D({

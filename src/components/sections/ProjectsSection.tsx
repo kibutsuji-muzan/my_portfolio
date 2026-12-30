@@ -129,139 +129,57 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
   }, [selected]);
 
   return (
-    <section className="mx-auto max-w-[1320px] overflow-visible px-4 py-16 sm:px-6 lg:px-12 lg:py-24">
-      <div className="max-w-[62ch]">
-        <ShadowText
-          as="h2"
-          reach={0.48}
-          className="font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
-        >
-          Featured Projects
-        </ShadowText>
-        <p className="mt-3 text-base text-[var(--text-secondary)]">
-          Reusable Flutter packages, offline legal tech, luxury commerce platforms, and full-stack builds.
-        </p>
+    <section className="mx-auto w-full max-w-[1320px] overflow-visible px-4 py-2 sm:px-6 lg:px-12">
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <ShadowText
+            as="h2"
+            reach={0.48}
+            className="font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl"
+          >
+            Featured Projects
+          </ShadowText>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+            Reusable Flutter packages, offline legal tech, luxury commerce platforms, and full-stack builds.
+          </p>
+        </div>
+        <span className="font-mono text-[11px] text-[var(--text-muted)]">
+          Click any card to inspect live architecture
+        </span>
       </div>
 
-      {/* Flagship Wide Split Card: Story Editor Package */}
-      <motion.article
-        initial={reduce ? false : { opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-10"
-      >
-        <SpotlightCard className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-5">
-              <div>
-                <span className="inline-flex rounded-full bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--accent-ink)]">
-                  {flagship.category}
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
-                  <ScrambleText text={flagship.title} />
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                  {flagship.summary}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2 font-mono text-xs text-[var(--text-muted)]">
-                  {flagship.highlights.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelected(flagship)}
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] active:scale-[0.98]"
-                >
-                  <RollingText text="Inspect architecture" />
-                  <ArrowUpRight size={15} />
-                </button>
-              </div>
-            </div>
-
-            <div className="relative min-h-[290px] overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/50 p-5 sm:p-7 lg:col-span-7 lg:border-t-0 lg:border-l">
-              <div className="h-full overflow-hidden rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-xl">
-                <div className="flex h-9 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4">
-                  <span className="font-mono text-[11px] text-[var(--text-secondary)]">
-                    story_editor/lib/gesture_layer.dart
-                  </span>
-                  <span className="font-mono text-[11px] text-[var(--accent-ink)]">
-                    Flutter Package
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2">
-                  <pre className="overflow-x-auto rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 font-mono text-xs leading-relaxed text-[var(--accent-ink)]">
-{`MatrixGestureDetector(
-  onMatrixUpdate: (m) {
-    layer.transform = m;
-  },
-  child: StoryTextLayer(),
-);`}
-                  </pre>
-                  <div className="flex flex-col items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-                    <motion.div
-                      drag={!reduce}
-                      dragConstraints={{ left: -30, right: 30, top: -18, bottom: 18 }}
-                      dragSnapToOrigin
-                      whileHover={reduce ? undefined : { scale: 1.05, rotate: 2 }}
-                      whileTap={reduce ? undefined : { scale: 0.96 }}
-                      transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                      className="flex h-20 w-40 cursor-grab items-center justify-center rounded-[12px] bg-[var(--accent-primary)] font-mono text-xs font-semibold text-[var(--accent-on-primary)] active:cursor-grabbing"
-                    >
-                      Drag Story Layer
-                    </motion.div>
-                    <span className="mt-3 font-mono text-[11px] text-[var(--text-muted)]">
-                      Matrix4 gesture node
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </SpotlightCard>
-      </motion.article>
-
-      {/* NyayBhakt + Middle Waving Character + AnsarOud (5 / 2 / 5 Split) */}
+      {/* Row 1 (1fr / 250px / 1fr): NyayBhakt + Waving 3D Character + AnsarOud */}
       <div
         ref={nyayRowRef}
-        className="mt-6 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12"
+        className={`mt-4 grid grid-cols-1 items-stretch gap-4 ${
+          waverUnavailable ? "lg:grid-cols-2" : "lg:grid-cols-[minmax(0,1fr)_250px_minmax(0,1fr)]"
+        }`}
       >
         {/* NyayBhakt Card (Left) */}
         <SpotlightCard
-          className={`rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 ${
-            waverUnavailable ? "lg:col-span-6" : "lg:col-span-5"
-          }`}
+          className="relative z-20 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5"
         >
-          <article className="flex h-full flex-col justify-between">
+          <article className="flex h-full flex-col justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
+                <div className="flex items-center gap-2">
+                  <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                     <ScrambleText text={nyaybhakt.title} />
                   </h3>
-                  <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-ink)]">
+                  <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-ink)]">
                     {nyaybhakt.category}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   {nyaybhakt.websiteUrl && (
                     <a
                       href={nyaybhakt.websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 font-mono text-[11px] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                      className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 font-mono text-[10px] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
                     >
-                      <Globe size={13} className="text-[var(--accent-ink)]" />
-                      <span>nyaybhakt.com</span>
+                      <Globe size={12} className="text-[var(--accent-ink)]" />
+                      <span>Web</span>
                     </a>
                   )}
                   {nyaybhakt.playStoreUrl && (
@@ -269,36 +187,36 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
                       href={nyaybhakt.playStoreUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 font-mono text-[11px] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                      className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 font-mono text-[10px] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
                     >
-                      <GooglePlayLogo size={13} className="text-[var(--accent-ink)]" />
-                      <span>Play Store</span>
+                      <GooglePlayLogo size={12} className="text-[var(--accent-ink)]" />
+                      <span>Play</span>
                     </a>
                   )}
                   <button
                     type="button"
                     onClick={() => setSelected(nyaybhakt)}
                     aria-label={`Inspect ${nyaybhakt.title}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
                   >
-                    <ArrowUpRight size={15} />
+                    <ArrowUpRight size={14} />
                   </button>
                 </div>
               </div>
-              <p className="mt-2.5 max-w-[54ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                 {nyaybhakt.summary}
               </p>
             </div>
 
             {/* Interactive Offline Statutory Crosswalk Stage */}
-            <div className="mt-6 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-              <div className="mb-3 flex flex-wrap gap-1.5">
+            <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+              <div className="mb-2 flex flex-wrap gap-1.5">
                 {STATUTE_MAPPINGS.map((item, idx) => (
                   <button
                     key={item.oldCode}
                     type="button"
                     onClick={() => setStatuteIdx(idx)}
-                    className={`rounded-full px-3 py-1 font-mono text-[11px] transition-colors ${
+                    className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] transition-colors ${
                       statuteIdx === idx
                         ? "bg-[var(--accent-primary)] font-semibold text-[var(--accent-on-primary)]"
                         : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
@@ -308,7 +226,7 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
                   </button>
                 ))}
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px]">
                 <span className="text-[var(--accent-ink)]">
                   {STATUTE_MAPPINGS[statuteIdx].oldCode} -&gt; {STATUTE_MAPPINGS[statuteIdx].newCode}
                 </span>
@@ -316,7 +234,7 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
                   {STATUTE_MAPPINGS[statuteIdx].note}
                 </span>
               </div>
-              <div className="mt-3 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+              <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
                 <span>SQLite FTS5 Offline Corpus</span>
                 <span className="text-[var(--accent-ink)]">18,869+ statutes</span>
               </div>
@@ -324,29 +242,31 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
           </article>
         </SpotlightCard>
 
-        {/* Middle Waving Character + Departure Portal (collapses cleanly when WebGL is unavailable) */}
+        {/* Middle Waving Character + Departure Portal (dedicated lane, zero card overlap) */}
         {!waverUnavailable && (
-        <div className="relative z-30 flex min-h-[320px] flex-col items-center justify-end overflow-visible lg:col-span-2 lg:min-h-[400px]">
+        <div className="relative z-10 flex h-[250px] flex-col items-center justify-end overflow-visible lg:h-[275px]">
           <motion.div
-            initial={reduce ? false : { x: "-42vw", opacity: 0 }}
+            initial={reduce ? false : { scale: 0.9, y: 18, opacity: 0 }}
             animate={
               reduce || departActive
-                ? { x: "0vw", opacity: 1 }
+                ? { scale: 1, y: 0, opacity: 1 }
                 : waverSeqActive
-                  ? { x: "0vw", opacity: 1 }
-                  : { x: "-42vw", opacity: 0 }
+                  ? { scale: 1, y: 0, opacity: 1 }
+                  : { scale: 0.9, y: 18, opacity: 0 }
             }
             transition={
               departActive
-                ? { x: { duration: 0.25 }, opacity: { duration: 0.2 } }
+                ? { duration: 0.2 }
                 : {
-                    x: { duration: 3.0, delay: 0.4, ease: [0.37, 0, 0.63, 1] },
-                    opacity: { duration: 0.45, delay: 0.4 },
+                    type: "spring",
+                    stiffness: 320,
+                    damping: 18,
+                    mass: 0.72,
                   }
             }
-            className="pointer-events-none relative flex h-[320px] w-[220px] flex-col items-center justify-end overflow-visible sm:h-[400px] sm:w-[265px]"
+            className="pointer-events-none relative flex h-[280px] w-[220px] flex-col items-center justify-end overflow-visible lg:h-[310px] lg:w-[246px]"
           >
-            {/* Delayed Thought Bubble appearing while waving or tapped */}
+            {/* Thought Bubble appearing while waving or tapped */}
             <AnimatePresence>
               {showHiBubble && (
                 <motion.div
@@ -354,20 +274,19 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
                   initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 0.55, y: 8 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.7, y: 6 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                  className="pointer-events-none absolute top-2 right-1 z-40 flex flex-col items-start sm:right-2"
+                  transition={{ type: "spring", stiffness: 320, damping: 20 }}
+                  className="pointer-events-none absolute -top-2 right-0 z-40 flex flex-col items-start"
                 >
-                  <div className="whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--accent-primary)] px-4 py-1.5 font-mono text-xs font-bold tracking-wider text-[var(--accent-on-primary)] shadow-lg">
+                  <div className="whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--accent-primary)] px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-[var(--accent-on-primary)] shadow-lg">
                     {WAVER_BUBBLES[bubbleIdx]}
                   </div>
-                  <div className="ml-2 mt-1 h-2.5 w-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--accent-primary)]" />
-                  <div className="ml-1 mt-0.5 h-1.5 w-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--accent-primary)]" />
+                  <div className="ml-2 mt-1 h-2 w-2 rounded-full border border-[var(--border-strong)] bg-[var(--accent-primary)]" />
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* Oversized transparent overlay canvas so portal ribbons & limbs never crop at card edges */}
-            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[390px] -translate-x-1/2 -translate-y-1/2 sm:h-[560px] sm:w-[660px]">
+            {/* Tightly sized transparent canvas filling the dedicated 250px lane without clipping */}
+            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[310px] w-[235px] -translate-x-1/2 -translate-y-1/2 lg:h-[330px] lg:w-[250px]">
               <VoxelCharacter3D
                 viewMode="hero"
                 theme={theme}
@@ -384,7 +303,7 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
                 type="button"
                 onClick={handleWaverTap}
                 aria-label="Wave back at 3D character"
-                className="pointer-events-auto relative z-30 h-56 w-32 cursor-pointer rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-[var(--accent-ink)]"
+                className="pointer-events-auto relative z-30 h-48 w-28 cursor-pointer rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-[var(--accent-ink)]"
               />
             )}
           </motion.div>
@@ -393,25 +312,23 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
 
         {/* AnsarOud Card (Right) */}
         <SpotlightCard
-          className={`rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 sm:p-8 ${
-            waverUnavailable ? "lg:col-span-6" : "lg:col-span-5"
-          }`}
+          className="relative z-20 rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-4 sm:p-5"
         >
-          <article className="flex h-full flex-col justify-between">
+          <article className="flex h-full flex-col justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
+                <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                   <ScrambleText text={ansaroud.title} />
                 </h3>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   {ansaroud.websiteUrl && (
                     <a
                       href={ansaroud.websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                      className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 font-mono text-[10px] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
                     >
-                      <Globe size={13} className="text-[var(--accent-ink)]" />
+                      <Globe size={12} className="text-[var(--accent-ink)]" />
                       <span>ansaroud.com</span>
                     </a>
                   )}
@@ -419,19 +336,19 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
                     type="button"
                     onClick={() => setSelected(ansaroud)}
                     aria-label={`Inspect ${ansaroud.title}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
                   >
-                    <ArrowUpRight size={15} />
+                    <ArrowUpRight size={14} />
                   </button>
                 </div>
               </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                 {ansaroud.summary}
               </p>
             </div>
 
-            <div className="mt-6 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-              <div className="mb-3 flex gap-2">
+            <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+              <div className="mb-2 flex gap-1.5">
                 {(["adl", "kesar"] as const).map((key) => {
                   const active = scentKey === key;
                   return (
@@ -439,7 +356,7 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
                       key={key}
                       type="button"
                       onClick={() => setScentKey(key)}
-                      className={`relative rounded-full px-3 py-1 font-mono text-[11px] ${
+                      className={`relative rounded-full px-2.5 py-0.5 font-mono text-[10px] ${
                         active
                           ? "font-semibold text-[var(--accent-on-primary)]"
                           : "bg-[var(--bg-surface)] text-[var(--text-secondary)]"
@@ -457,10 +374,10 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
                   );
                 })}
               </div>
-              <div className="font-mono text-xs text-[var(--text-primary)]">
+              <div className="font-mono text-[11px] text-[var(--text-primary)]">
                 {ANSAROUD_SCENTS[scentKey].profile}
               </div>
-              <div className="mt-1 font-mono text-[11px] text-[var(--status-ok)]">
+              <div className="mt-0.5 font-mono text-[10px] text-[var(--status-ok)]">
                 {ANSAROUD_SCENTS[scentKey].longevity}
               </div>
             </div>
@@ -468,33 +385,78 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
         </SpotlightCard>
       </div>
 
-      {/* Bottom Asymmetric Pair (5/7 Split): Wallzify & Perfume & Clothing E-Commerce */}
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <SpotlightCard className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7 lg:col-span-5">
-          <article className="flex h-full flex-col justify-between">
+      {/* Row 2 (4 / 4 / 4): Story Editor Package (with live draggable Matrix4 node) + Wallzify + E-Commerce */}
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <SpotlightCard className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 lg:col-span-4">
+          <article className="flex h-full flex-col justify-between gap-3">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                  <h3 className="font-display text-base font-semibold leading-tight text-[var(--text-primary)] sm:text-lg">
+                    <ScrambleText text={flagship.title} />
+                  </h3>
+                  <span className="shrink-0 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-ink)]">
+                    {flagship.category}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelected(flagship)}
+                  aria-label={`Inspect ${flagship.title}`}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                >
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {flagship.summary}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5">
+              <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                story_editor.dart
+              </span>
+              <motion.div
+                drag={!reduce}
+                dragConstraints={{ left: -24, right: 24, top: -10, bottom: 10 }}
+                dragSnapToOrigin
+                whileHover={reduce ? undefined : { scale: 1.05, rotate: 2 }}
+                whileTap={reduce ? undefined : { scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 320, damping: 18 }}
+                className="flex h-9 cursor-grab items-center justify-center rounded-[8px] bg-[var(--accent-primary)] px-3 font-mono text-[10px] font-semibold text-[var(--accent-on-primary)] active:cursor-grabbing"
+              >
+                Drag Story Layer
+              </motion.div>
+            </div>
+          </article>
+        </SpotlightCard>
+
+        <SpotlightCard className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 lg:col-span-4">
+          <article className="flex h-full flex-col justify-between gap-3">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
                   <ScrambleText text={wallzify.title} />
                 </h3>
                 <button
                   type="button"
                   onClick={() => setSelected(wallzify)}
                   aria-label={`Inspect ${wallzify.title}`}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
                 >
-                  <ArrowUpRight size={15} />
+                  <ArrowUpRight size={14} />
                 </button>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {wallzify.summary}
               </p>
             </div>
-            <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-[var(--text-muted)]">
               {wallzify.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1"
+                  className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5"
                 >
                   {tech}
                 </span>
@@ -503,36 +465,33 @@ export function ProjectsSection({ theme = "dark" }: ProjectsSectionProps) {
           </article>
         </SpotlightCard>
 
-        <SpotlightCard className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7 lg:col-span-7">
-          <article className="flex h-full flex-col justify-between">
+        <SpotlightCard className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 lg:col-span-4">
+          <article className="flex h-full flex-col justify-between gap-3">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+                <div className="flex min-w-0 items-center gap-2">
+                  <h3 className="font-display text-base font-semibold leading-tight text-[var(--text-primary)] sm:text-lg">
                     <ScrambleText text={ecommerce.title} />
                   </h3>
-                  <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-ink)]">
-                    {ecommerce.category}
-                  </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelected(ecommerce)}
                   aria-label={`Inspect ${ecommerce.title}`}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
                 >
-                  <ArrowUpRight size={15} />
+                  <ArrowUpRight size={14} />
                 </button>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {ecommerce.summary}
               </p>
             </div>
-            <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-[var(--text-muted)]">
               {ecommerce.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1"
+                  className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5"
                 >
                   {tech}
                 </span>

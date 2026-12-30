@@ -27,17 +27,17 @@ export function StackSection({ onInteract }: StackSectionProps) {
       : STACK_TILES.filter((tile) => tile.layer === filter);
 
   return (
-    <section className="mx-auto max-w-[1320px] px-4 pt-4 pb-16 sm:px-6 lg:px-12 lg:pt-6 lg:pb-24">
-      <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <section className="mx-auto w-full max-w-[1320px] px-4 py-2 sm:px-6 lg:px-12">
+      <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
         <div>
           <ShadowText
             as="h2"
             reach={0.48}
-            className="font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+            className="font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl"
           >
             Technical Skills
           </ShadowText>
-          <p className="mt-2.5 text-base text-[var(--text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Filter by engineering layer or throw any skill card inside the physics canvas.
           </p>
         </div>
@@ -91,7 +91,7 @@ export function StackSection({ onInteract }: StackSectionProps) {
       <div
         ref={canvasRef}
         key={resetKey}
-        className="mt-8 grid grid-cols-1 gap-4 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 md:grid-cols-6"
+        className="mt-4 grid grid-cols-1 gap-3 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 md:grid-cols-6"
       >
         {visibleTiles.map((tile) => {
           const colSpan =
@@ -115,7 +115,7 @@ export function StackSection({ onInteract }: StackSectionProps) {
               }`}
             >
               <SpotlightCard
-                className={`h-full rounded-[12px] border p-5 ${
+                className={`h-full rounded-[12px] border p-4 ${
                   tile.accent
                     ? "border-[var(--accent-ink)]/60 bg-[var(--bg-elevated)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
@@ -128,24 +128,24 @@ export function StackSection({ onInteract }: StackSectionProps) {
                         {tile.layer}
                       </span>
                       <DotsSixVertical
-                        size={16}
+                        size={15}
                         className="text-[var(--text-muted)]"
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="mt-3.5 font-display text-xl font-semibold text-[var(--text-primary)]">
+                    <h3 className="mt-2.5 font-display text-lg font-semibold text-[var(--text-primary)]">
                       {tile.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                       {tile.detail}
                     </p>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  <div className="mt-3 flex flex-wrap gap-1.5">
                     {tile.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)]"
+                        className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-primary)]"
                       >
                         {tool}
                       </span>

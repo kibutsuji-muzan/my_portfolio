@@ -65,8 +65,8 @@ export function ContactSection({ theme = "dark", prefillBrief }: ContactSectionP
   };
 
   return (
-    <section className="mx-auto max-w-[1320px] px-4 pt-12 pb-16 sm:px-6 lg:px-12 lg:pt-16 lg:pb-20">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+    <section className="mx-auto w-full max-w-[1320px] px-4 pt-12 pb-2 sm:px-6 lg:px-12 lg:pt-20">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--status-ok)]">
             <span className="h-2 w-2 rounded-full bg-[var(--status-ok)]" />
@@ -118,11 +118,11 @@ export function ContactSection({ theme = "dark", prefillBrief }: ContactSectionP
           </div>
         </div>
 
-        <div className="relative rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:col-span-7">
-          {/* Stage 4/9: Enlarged voxel character seated casually on top-right shoulder waving with coffee & mini terminal */}
+        <div className="relative rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-7 lg:col-span-7">
+          {/* Stage 4/9: Seated voxel character waving with coffee & mini terminal perched cleanly below navbar */}
           <div className="pointer-events-none hidden sm:block sm:absolute sm:-top-[194px] sm:right-4 sm:z-20">
             <div aria-hidden="true" className="pointer-events-none absolute bottom-[8px] left-1/2 h-2 w-24 -translate-x-1/2 rounded-full bg-black/15 blur-[3px]" />
-            <PortalStage3D mode="contact" theme={theme} />
+            <PortalStage3D mode="contact" theme={theme} className="pointer-events-none relative h-[208px] w-[236px]" />
           </div>
           {status === "sent" ? (
             <div className="flex min-h-[300px] flex-col items-start justify-center">

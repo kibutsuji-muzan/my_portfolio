@@ -11,9 +11,15 @@
   html {
     scroll-behavior: smooth;
     scroll-snap-type: y proximity;
-    scroll-padding-top: 68px;
+    scroll-padding-top: 0px;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
   }
 
   body {

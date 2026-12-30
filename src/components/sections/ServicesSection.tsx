@@ -35,47 +35,36 @@ export function ServicesSection({ theme = "dark", onRequestService }: ServicesSe
   const reduce = useReducedMotion();
 
   return (
-    <section className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-12 lg:py-14">
-      <div className="max-w-[54ch]">
-        <ShadowText
-          as="h2"
-          reach={0.48}
-          className="font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
-        >
-          Services
-        </ShadowText>
-        <p className="mt-2.5 text-base text-[var(--text-secondary)]">
-          Engineering capabilities across mobile, backend APIs, and AI-enabled products. Click any scope to pre-fill a project inquiry.
-        </p>
-      </div>
+    <section className="mx-auto w-full max-w-[1320px] px-4 py-2 sm:px-6 lg:px-12">
+      <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="max-w-[54ch]">
+          <ShadowText
+            as="h2"
+            reach={0.48}
+            className="font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl"
+          >
+            Services
+          </ShadowText>
+          <p className="mt-1 text-sm text-[var(--text-secondary)] sm:text-base">
+            Engineering capabilities across mobile, backend APIs, and AI-enabled products. Click any scope to pre-fill a project inquiry.
+          </p>
+        </div>
 
-      {/* Mobile inline companion (compact, zero void) */}
-      <div className="mt-4 flex flex-col items-center lg:hidden">
-        <SectionCompanion3D
-          mode="services"
-          theme={theme}
-          seated
-          actionTrigger={svcPulse}
-          stageIndex={hoveredIdx}
-          ariaLabel={`Package Architect 3D character showcasing ${SERVICES[hoveredIdx]?.title ?? "services"}`}
-          className="h-[220px] w-[280px]"
-        />
-      </div>
-
-      {/* Asymmetric 5-tile Bento Grid with seated 3D character perched on top of the right lime card */}
-      <div className="relative mt-8 grid grid-cols-1 gap-4 md:grid-cols-12 lg:mt-10">
-        <div className="pointer-events-none hidden lg:block lg:absolute lg:-top-[218px] lg:right-2 lg:z-20">
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-[72px] left-1/2 h-2 w-24 -translate-x-1/2 rounded-full bg-black/15 blur-[3px]" />
+        <div className="flex w-full justify-center lg:w-auto lg:justify-end">
           <SectionCompanion3D
             mode="services"
             theme={theme}
             seated
             actionTrigger={svcPulse}
             stageIndex={hoveredIdx}
-            ariaLabel={`Package Architect 3D character seated on Services card showcasing ${SERVICES[hoveredIdx]?.title ?? "services"}`}
-            className="h-[295px] w-[390px]"
+            ariaLabel={`Package Architect 3D character showcasing ${SERVICES[hoveredIdx]?.title ?? "services"}`}
+            className="h-[190px] w-[290px] lg:h-[235px] lg:w-[345px]"
           />
         </div>
+      </div>
+
+      {/* Asymmetric 5-tile Bento Grid */}
+      <div className="relative mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-12">
         {SERVICES.map((svc, idx) => {
           const Icon = SERVICE_ICONS[svc.id] ?? DeviceMobile;
           const spanClass =
@@ -97,7 +86,7 @@ export function ServicesSection({ theme = "dark", onRequestService }: ServicesSe
             <motion.article
               key={svc.id}
               onMouseEnter={() => setHoveredIdx(idx)}
-              initial={reduce ? false : { opacity: 0.01, y: 10 }}
+              initial={reduce ? false : { opacity: 0.9, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{
@@ -108,23 +97,23 @@ export function ServicesSection({ theme = "dark", onRequestService }: ServicesSe
               className={`${spanClass} flex flex-col`}
             >
               <SpotlightCard
-                className={`${surfaceClass} h-full rounded-[16px] border p-6 sm:p-7`}
+                className={`${surfaceClass} h-full rounded-[16px] border p-4 sm:p-5`}
               >
-                <div className="flex h-full flex-col justify-between gap-5">
+                <div className="flex h-full flex-col justify-between gap-3">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium ${
+                        className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-medium ${
                           svc.highlight
                             ? "text-[var(--accent-on-primary)]/85"
                             : "text-[var(--accent-ink)]"
                         }`}
                       >
-                        <Icon size={14} weight="bold" />
+                        <Icon size={13} weight="bold" />
                         <span>{svc.deliverable}</span>
                       </span>
                       <span
-                        className={`font-mono text-[11px] ${
+                        className={`font-mono text-[10px] ${
                           svc.highlight
                             ? "text-[var(--accent-on-primary)]/75"
                             : "text-[var(--text-muted)]"
@@ -134,12 +123,12 @@ export function ServicesSection({ theme = "dark", onRequestService }: ServicesSe
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-xl font-semibold sm:text-2xl">
+                    <h3 className="mt-2.5 font-display text-lg font-semibold sm:text-xl">
                       {svc.title}
                     </h3>
 
                     <p
-                      className={`mt-2.5 text-sm leading-relaxed ${
+                      className={`mt-1.5 text-xs leading-relaxed sm:text-sm ${
                         svc.highlight
                           ? "text-[var(--accent-on-primary)]/90"
                           : "text-[var(--text-secondary)]"
@@ -158,14 +147,14 @@ export function ServicesSection({ theme = "dark", onRequestService }: ServicesSe
                         setSvcPulse((p) => p + 1);
                         onRequestService?.(svc);
                       }}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold transition-transform active:scale-[0.97] ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-semibold transition-transform active:scale-[0.97] ${
                         svc.highlight
                           ? "bg-[var(--accent-on-primary)] text-[var(--accent-primary)]"
                           : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
                       }`}
                     >
                       <span>Request scope</span>
-                      <ArrowUpRight size={13} weight="bold" />
+                      <ArrowUpRight size={12} weight="bold" />
                     </button>
                   </div>
                 </div>

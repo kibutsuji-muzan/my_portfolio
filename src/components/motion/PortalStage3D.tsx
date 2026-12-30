@@ -231,8 +231,8 @@ export function PortalStage3D({
     const flamePointLight = new THREE.PointLight(0xff7d1a, 0, 2.6, 1.8);
     scene.add(flamePointLight);
 
-    // Portal position depends on stage: right side for departure, left side for arrival
-    const portalX = modeRef.current === "departure" ? 0.78 : -0.82;
+    // Portal position depends on stage: right side for departure, tucked cleanly left of desk for arrival
+    const portalX = modeRef.current === "departure" ? 0.78 : -0.72;
     portalPointLight.position.set(portalX, 0.05, 0.35);
 
     // Clipping plane aligned with the angled Nether Portal vortex plane so limbs never poke out or float detached
@@ -302,7 +302,8 @@ export function PortalStage3D({
       scene.add(contactPropsGroup);
     } else if (modeRef.current === "arrival") {
       studioDesk = createStudioDeskDiorama();
-      studioDesk.root.position.set(0.22, -0.98, -0.04);
+      studioDesk.root.scale.setScalar(0.78);
+      studioDesk.root.position.set(0.22, -0.98, -0.06);
       studioDesk.root.rotation.y = 0;
       studioDesk.root.traverse((ch) => {
         if (ch instanceof THREE.Mesh) {
@@ -514,14 +515,18 @@ export function PortalStage3D({
         const w = Math.max(100, entry.contentRect.width);
         const h = Math.max(100, entry.contentRect.height);
         camera.aspect = w / h;
-        // Generous camera headroom so Stage 9 waving hand/feet & Stage 3 chair/desk/smoke never crop
+        // Fitted camera headroom so Stage 9 waving hand/feet & full Stage 3 portal/desk/books/lamp fit uncropped
         if (modeRef.current === "contact") {
-          camera.position.set(0, 0.06, 3.35);
+          camera.position.set(0, 0.14, 2.95);
         } else {
-          camera.position.x = modeRef.current === "arrival" ? 0.52 : 0;
+          camera.position.x = modeRef.current === "arrival" ? 0.08 : 0;
           camera.position.y = modeRef.current === "arrival" ? 0.08 : 0.14;
+          const baseZ = modeRef.current === "arrival" ? 4.65 : 4.0;
+          const minAspect = modeRef.current === "arrival" ? 1.18 : 1.75;
           camera.position.z =
-            camera.aspect < 1.95 ? 4.35 * (1.95 / Math.max(camera.aspect, 1.05)) : 4.35;
+            camera.aspect < minAspect
+              ? baseZ * (minAspect / Math.max(camera.aspect, 0.82))
+              : baseZ;
         }
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
@@ -725,7 +730,11 @@ export function PortalStage3D({
           modeRef.current === "contact"
             ? -0.14
             : stepBounce + 0.04 - sitWeight * 0.22;
-        charPivot.position.set(bodyX, bodyY, 0.0);
+        const bodyZ =
+          modeRef.current === "arrival"
+            ? THREE.MathUtils.lerp(0.2, 0.02, sitWeight)
+            : 0.0;
+        charPivot.position.set(bodyX, bodyY, bodyZ);
         charPivot.rotation.y = modeRef.current === "arrival" && sitWeight > 0.5 ? THREE.MathUtils.lerp(bodyYaw, 0.34, sitWeight) : bodyYaw;
 
         const breathWave = Math.sin(elapsed * 2.1);
@@ -942,7 +951,7 @@ export function PortalStage3D({
       : "pointer-events-none relative z-30 mx-auto -mt-4 -mb-2 max-w-[1320px] px-4 sm:-mt-24 sm:-mb-4 sm:px-6 lg:-mt-48 lg:-mb-6 lg:px-12");
 
   const mountClass =
-    mode === "contact"
+    mode === "contact" || className
       ? "pointer-events-none h-full w-full"
       : "pointer-events-none mx-auto h-[340px] w-full max-w-[440px] sm:h-[440px] sm:max-w-[680px] lg:h-[520px] lg:max-w-none";
 

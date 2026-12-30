@@ -155,51 +155,41 @@ export function AchievementsSection({ theme = "dark" }: AchievementsSectionProps
   );
 
   return (
-    <section className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-12 lg:py-14">
-      <div className="max-w-[54ch]">
-        <ShadowText
-          as="h2"
-          reach={0.48}
-          className="font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
-        >
-          Achievements
-        </ShadowText>
-        <p className="mt-2.5 text-base text-[var(--text-secondary)]">
-          Drag or throw cards in the achievement deck, click any top card to inspect specs, or review verified milestones.
-        </p>
-      </div>
+    <section className="mx-auto w-full max-w-[1320px] px-4 py-2 sm:px-6 lg:px-12">
+      <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="max-w-[54ch]">
+          <ShadowText
+            as="h2"
+            reach={0.48}
+            className="font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl"
+          >
+            Achievements
+          </ShadowText>
+          <p className="mt-1 text-sm text-[var(--text-secondary)] sm:text-base">
+            Drag or throw cards in the achievement deck, click any top card to inspect specs, or review verified milestones.
+          </p>
+        </div>
 
-      <div className="mt-4 flex justify-center lg:hidden">
-        <SectionCompanion3D
-          mode="achievements"
-          theme={theme}
-          actionTrigger={deckPulse}
-          stageIndex={frontIndex}
-          ariaLabel="Deck Dealer 3D character holding golden trophy in hand above milestone deck"
-          className="h-[235px] w-[260px]"
-        />
-      </div>
-
-      <div className="relative mt-6 grid grid-cols-1 items-center gap-8 lg:mt-8 lg:grid-cols-12">
-        {/* Trophy showcase character perched right above the top-right milestone cards */}
-        <div className="pointer-events-none hidden lg:block lg:absolute lg:-top-[232px] lg:right-4 lg:z-20">
+        <div className="flex w-full justify-center lg:w-auto lg:justify-end">
           <SectionCompanion3D
             mode="achievements"
             theme={theme}
             actionTrigger={deckPulse}
             stageIndex={frontIndex}
             ariaLabel="Deck Dealer 3D character holding golden trophy in hand above milestone deck"
-            className="h-[290px] w-[300px]"
+            className="h-[180px] w-[250px] lg:h-[192px] lg:w-[285px]"
           />
         </div>
+      </div>
 
+      <div className="relative mt-4 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
         {/* Left Kokonut UI Swipeable / Throwable CardStack (Throw Deck) */}
         <div className="flex items-center justify-center rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 lg:col-span-5">
           <CardStack
             cards={cards}
             accent="var(--accent-primary)"
             actionLabel="Explore shipped work"
-            className="min-h-[26rem] py-6"
+            className="min-h-[21rem] py-4"
             onChange={(card) => {
               playSfx("snap");
               setDeckPulse((p) => p + 1);
@@ -214,21 +204,21 @@ export function AchievementsSection({ theme = "dark" }: AchievementsSectionProps
         </div>
 
         {/* Right 2x2 Milestone Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-7">
           {VERIFIED_MILESTONES.map((ms, idx) => (
             <motion.div
               key={ms.title}
               whileHover={reduce ? undefined : { y: -3 }}
-              transition={{ type: "spring", stiffness: 260, damping: 24 }}
+              transition={{ type: "spring", stiffness: 320, damping: 18 }}
             >
-              <SpotlightCard className="h-full rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
-                <span className="font-mono text-[11px] font-medium text-[var(--accent-ink)]">
+              <SpotlightCard className="h-full rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
+                <span className="font-mono text-[10px] font-medium text-[var(--accent-ink)]">
                   0{idx + 1} · MILESTONE
                 </span>
-                <h3 className="mt-2 font-display text-lg font-semibold text-[var(--text-primary)]">
+                <h3 className="mt-1.5 font-display text-base font-semibold text-[var(--text-primary)] sm:text-lg">
                   {ms.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                   {ms.detail}
                 </p>
               </SpotlightCard>
