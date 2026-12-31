@@ -13,92 +13,184 @@ interface AchievementsSectionProps {
   theme?: "dark" | "light";
 }
 
-function DeckArtFrame({ children, dark }: { children: ReactNode; dark?: boolean }) {
+/* Creative Stageshow-grade interactive/typographic card interiors (uses <span> because CardStack wraps art in <motion.span>). */
+function ShippedAppsDeckArt() {
+  const apps = [
+    { name: "NyayBhakt", meta: "18,872+ acts · v1.2.1", status: "LIVE" },
+    { name: "Wallzify", meta: "HD & 4K cached feeds", status: "PLAY" },
+    { name: "OnlineDekho", meta: "Vendor mobile client", status: "PROD" },
+  ];
   return (
-    <svg
-      aria-hidden="true"
-      className="absolute inset-0 size-full"
-      preserveAspectRatio="xMidYMid slice"
-      viewBox="0 0 320 320"
-    >
-      <rect
-        height="320"
-        width="320"
-        style={{ fill: dark ? "var(--bg-canvas)" : "var(--bg-elevated)" }}
+    <span className="relative flex size-full flex-col justify-between overflow-hidden bg-[var(--bg-canvas)] p-3.5 text-left">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[var(--accent-primary)]/20 blur-2xl"
       />
-      {children}
-    </svg>
+      <span className="relative flex items-center justify-between gap-2">
+        <span className="whitespace-nowrap font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+          RELEASES
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[9px] text-[var(--status-ok)]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-ok)]" />
+          3+ Apps
+        </span>
+      </span>
+
+      <span className="relative flex flex-col gap-1.5">
+        {apps.map((app, i) => (
+          <span
+            key={app.name}
+            className={`flex items-center justify-between rounded-[9px] border px-2.5 py-2 ${
+              i === 0
+                ? "border-[var(--accent-ink)]/55 bg-[var(--bg-elevated)]"
+                : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+            }`}
+          >
+            <span className="min-w-0">
+              <span className="block truncate font-display text-xs font-semibold leading-tight text-[var(--text-primary)]">
+                {app.name}
+              </span>
+              <span className="block truncate font-mono text-[9px] text-[var(--text-muted)]">
+                {app.meta}
+              </span>
+            </span>
+            <span
+              className={`ml-2 shrink-0 rounded-full px-1.5 py-0.5 font-mono text-[8px] font-semibold ${
+                i === 0
+                  ? "bg-[var(--accent-primary)] text-[var(--accent-on-primary)]"
+                  : "border border-[var(--border-strong)] text-[var(--text-secondary)]"
+              }`}
+            >
+              {app.status}
+            </span>
+          </span>
+        ))}
+      </span>
+    </span>
   );
 }
 
-function MobileGridArt() {
+function PackageBlueprintDeckArt() {
   return (
-    <DeckArtFrame dark>
-      <circle cx="160" cy="148" r="68" style={{ fill: "var(--accent-primary)" }} />
-      <rect height="118" rx="14" style={{ fill: "var(--bg-surface)", stroke: "var(--border-strong)" }} strokeWidth="2" width="76" x="122" y="92" />
-      <rect height="10" rx="5" style={{ fill: "var(--accent-ink)" }} width="36" x="142" y="114" />
-      <rect height="6" rx="3" style={{ fill: "var(--border-strong)" }} width="44" x="138" y="138" />
-      <rect height="6" rx="3" style={{ fill: "var(--border-strong)" }} width="30" x="138" y="152" />
-      <circle cx="160" cy="190" r="5" style={{ fill: "var(--text-secondary)" }} />
-    </DeckArtFrame>
+    <span className="relative flex size-full flex-col justify-between overflow-hidden bg-[var(--bg-canvas)] p-3.5 text-left">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-20"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, var(--border-strong) 1px, transparent 1px)",
+          backgroundSize: "14px 14px",
+        }}
+      />
+      <span className="relative flex items-center justify-between font-mono text-[9px]">
+        <span className="font-semibold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
+          storia_sdk / dart
+        </span>
+        <span className="text-[var(--text-muted)]">Matrix4</span>
+      </span>
+
+      <span className="relative my-auto flex flex-col gap-1.5 py-1">
+        <span className="ml-auto w-[86%] -rotate-2 rounded-[9px] border border-[var(--accent-ink)]/70 bg-[var(--accent-primary)] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[var(--accent-on-primary)] shadow-md">
+          01 · StoryEditorPlugin
+        </span>
+        <span className="w-[84%] rotate-1 rounded-[9px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-1.5 font-mono text-[10px] text-[var(--text-primary)]">
+          02 · GestureTransformNode
+        </span>
+        <span className="mx-auto w-[88%] rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[10px] text-[var(--text-secondary)]">
+          03 · JsonLayerSerializer
+        </span>
+      </span>
+
+      <span className="relative flex items-center justify-between border-t border-[var(--border-subtle)] pt-2 font-mono text-[9px] text-[var(--text-muted)]">
+        <span>scale(1.04) · rot(-2deg)</span>
+        <span className="text-[var(--status-ok)]">0 lock-in</span>
+      </span>
+    </span>
   );
 }
 
-function PackageLayersArt() {
+function RestConsoleDeckArt() {
+  const routes = [
+    { method: "GET", path: "/acts/fts5?q=420", status: "200 · 0.2ms" },
+    { method: "POST", path: "/api/v1/orders", status: "201 · 38ms" },
+    { method: "GET", path: "/coffret/notes", status: "200 · 24ms" },
+  ];
   return (
-    <DeckArtFrame>
-      {[0, 1, 2].map((i) => (
-        <polygon
-          key={i}
-          points={`160,${92 + i * 32} ${238},${130 + i * 32} 160,${168 + i * 32} ${82},${130 + i * 32}`}
-          style={{
-            fill: i === 0 ? "var(--accent-primary)" : i === 1 ? "var(--border-strong)" : "var(--bg-surface)",
-            stroke: "var(--text-muted)",
-            strokeWidth: i === 0 ? 0 : 1.5,
-          }}
-        />
-      ))}
-    </DeckArtFrame>
+    <span className="relative flex size-full flex-col justify-between overflow-hidden bg-[#0e0b0a] p-3.5 text-left font-mono">
+      <span className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2 text-[9px]">
+        <span className="flex items-center gap-1.5 text-[var(--text-secondary)]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-warn)]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-ok)]" />
+        </span>
+        <span className="text-[var(--text-muted)]">REST · JSON</span>
+      </span>
+
+      <span className="my-auto flex flex-col gap-1.5 py-1.5">
+        {routes.map((r) => (
+          <span
+            key={r.path}
+            className="flex flex-col gap-0.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5"
+          >
+            <span className="flex items-center justify-between gap-2 text-[9px]">
+              <span className="font-semibold text-[var(--accent-ink)]">{r.method}</span>
+              <span className="text-[var(--status-ok)]">{r.status}</span>
+            </span>
+            <span className="truncate text-[10px] text-[var(--text-primary)]">{r.path}</span>
+          </span>
+        ))}
+      </span>
+
+      <span className="flex items-center justify-between text-[9px] text-[var(--text-muted)]">
+        <span>JWT + Laravel + Python</span>
+        <span className="text-[var(--text-primary)]">99% Uptime</span>
+      </span>
+    </span>
   );
 }
 
-function ApiNodesArt() {
+function DeliveryCadenceDeckArt() {
+  const steps = [
+    { label: "Discover", tag: "spec", done: true },
+    { label: "Architect", tag: "sdk", done: true },
+    { label: "Build", tag: "api+ui", done: true },
+    { label: "Ship", tag: "v1.2.1", active: true },
+  ];
   return (
-    <DeckArtFrame dark>
-      {[42, 82, 122].map((r) => (
-        <circle
-          key={r}
-          cx="160"
-          cy="160"
-          r={r}
-          style={{ fill: "none", stroke: "var(--border-strong)", strokeWidth: 1.5 }}
-        />
-      ))}
-      <circle cx="160" cy="160" r="18" style={{ fill: "var(--accent-primary)" }} />
-      <circle cx="160" cy="78" r="8" style={{ fill: "var(--text-primary)" }} />
-      <circle cx="242" cy="160" r="8" style={{ fill: "var(--status-ok)" }} />
-      <circle cx="96" cy="222" r="8" style={{ fill: "var(--accent-ink)" }} />
-    </DeckArtFrame>
-  );
-}
+    <span className="relative flex size-full flex-col justify-between overflow-hidden bg-[var(--bg-canvas)] p-3.5 text-left">
+      <span className="flex items-baseline justify-between">
+        <span className="font-display text-3xl font-bold leading-none tracking-[-0.04em] text-[var(--text-primary)]">
+          0→1
+        </span>
+        <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[9px] font-semibold text-[var(--accent-ink)]">
+          STARTUP CADENCE
+        </span>
+      </span>
 
-function CycleBarsArt() {
-  return (
-    <DeckArtFrame>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <rect
-          key={i}
-          height={54 + i * 34}
-          rx="6"
-          style={{
-            fill: i === 4 ? "var(--accent-primary)" : i === 3 ? "var(--accent-ink)" : "var(--border-strong)",
-          }}
-          width="30"
-          x={64 + i * 40}
-          y={254 - (54 + i * 34)}
-        />
-      ))}
-    </DeckArtFrame>
+      <span className="my-auto flex flex-col gap-1.5 py-1">
+        {steps.map((s) => (
+          <span key={s.label} className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  s.active
+                    ? "bg-[var(--accent-primary)] ring-4 ring-[var(--accent-primary)]/20"
+                    : "bg-[var(--status-ok)]"
+                }`}
+              />
+              <span className="text-xs font-medium text-[var(--text-primary)]">{s.label}</span>
+            </span>
+            <span className="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[9px] text-[var(--text-secondary)]">
+              {s.tag}
+            </span>
+          </span>
+        ))}
+      </span>
+
+      <span className="block h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+        <span className="block h-full w-full rounded-full bg-[var(--accent-primary)]" />
+      </span>
+    </span>
   );
 }
 
@@ -126,10 +218,10 @@ const DECK_SPECS: Record<string, { label: string; value: string }[]> = {
 };
 
 const DECK_ART: Record<string, ReactNode> = {
-  "prod-flutter": <MobileGridArt />,
-  "pkg-arch": <PackageLayersArt />,
-  "rest-apis": <ApiNodesArt />,
-  "startup-velocity": <CycleBarsArt />,
+  "prod-flutter": <ShippedAppsDeckArt />,
+  "pkg-arch": <PackageBlueprintDeckArt />,
+  "rest-apis": <RestConsoleDeckArt />,
+  "startup-velocity": <DeliveryCadenceDeckArt />,
 };
 
 export function AchievementsSection({ theme = "dark" }: AchievementsSectionProps) {
@@ -144,7 +236,7 @@ export function AchievementsSection({ theme = "dark" }: AchievementsSectionProps
         title: item.title,
         subtitle: `${item.tag} · ${item.badge}`,
         description: item.detail,
-        art: DECK_ART[item.id] ?? <MobileGridArt />,
+        art: DECK_ART[item.id] ?? <ShippedAppsDeckArt />,
         specs: DECK_SPECS[item.id] ?? [
           { label: "Focus", value: item.tag },
           { label: "Status", value: "Verified" },
@@ -155,7 +247,9 @@ export function AchievementsSection({ theme = "dark" }: AchievementsSectionProps
   );
 
   return (
-    <section className="mx-auto w-full max-w-[1320px] px-4 py-2 sm:px-6 lg:px-12">
+    <section className="relative flex w-full flex-col justify-center overflow-x-clip lg:h-full">
+      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col justify-center lg:h-full">
+      <div className="relative z-20 w-full px-4 py-2 sm:px-6 lg:px-12 lg:pr-[290px]">
       <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
         <div className="max-w-[54ch]">
           <ShadowText
@@ -170,14 +264,14 @@ export function AchievementsSection({ theme = "dark" }: AchievementsSectionProps
           </p>
         </div>
 
-        <div className="flex w-full justify-center lg:w-auto lg:justify-end">
+        <div className="flex w-full justify-center lg:hidden">
           <SectionCompanion3D
             mode="achievements"
             theme={theme}
             actionTrigger={deckPulse}
             stageIndex={frontIndex}
             ariaLabel="Deck Dealer 3D character holding golden trophy in hand above milestone deck"
-            className="h-[180px] w-[250px] lg:h-[192px] lg:w-[285px]"
+            className="h-[260px] w-[285px]"
           />
         </div>
       </div>
@@ -225,6 +319,21 @@ export function AchievementsSection({ theme = "dark" }: AchievementsSectionProps
             </motion.div>
           ))}
         </div>
+      </div>
+      </div>
+
+      {/* Desktop full-bleed Deck Dealer 3D companion anchored inside max-w container */}
+      <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-4 lg:z-10 lg:h-full lg:w-[340px]">
+        <SectionCompanion3D
+          mode="achievements"
+          theme={theme}
+          screenYFrac={0.48}
+          actionTrigger={deckPulse}
+          stageIndex={frontIndex}
+          ariaLabel="Deck Dealer 3D character holding golden trophy in hand above milestone deck"
+          className="h-full w-full"
+        />
+      </div>
       </div>
     </section>
   );

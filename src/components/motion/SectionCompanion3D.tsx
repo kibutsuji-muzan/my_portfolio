@@ -5,6 +5,8 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { useReducedMotion } from "motion/react";
 import {
+  computeCameraYForScreenFrac,
+  computeUniformCameraZ,
   disposeClonedMaterials,
   loadCachedModel,
   observeMountWindow,
@@ -44,6 +46,7 @@ interface SectionCompanion3DProps {
   accentHex?: number;
   ariaLabel?: string;
   className?: string;
+  screenYFrac?: number;
   onUnavailable?: () => void;
 }
 
@@ -65,6 +68,7 @@ export function SectionCompanion3D({
   accentHex = 0xe03a33,
   ariaLabel,
   className = "h-[300px] w-[360px]",
+  screenYFrac,
   onUnavailable,
 }: SectionCompanion3DProps) {
   const outerRef = useRef<HTMLDivElement>(null);
@@ -76,6 +80,8 @@ export function SectionCompanion3D({
   const reduceRef = useRef(Boolean(reduce));
   const themeRef = useRef(theme);
   const modeRef = useRef(mode);
+  const screenYFracRef = useRef<number | undefined>(screenYFrac);
+  screenYFracRef.current = screenYFrac;
   const seatedRef = useRef(seated);
   const stageIndexRef = useRef(stageIndex);
   const accentHexRef = useRef(accentHex);
@@ -313,7 +319,20 @@ export function SectionCompanion3D({
         const h = Math.max(100, entry.contentRect.height);
         camera.aspect = w / h;
         const base = CAMERA_BY_MODE[modeRef.current];
-        camera.position.z = camera.aspect < 1.15 ? base.z * (1.15 / Math.max(camera.aspect, 0.7)) : base.z;
+        const isDesktop = h >= 520;
+        const minWorldWidth = isDesktop
+          ? 0
+          : modeRef.current === "github"
+            ? 2.8
+            : modeRef.current === "process"
+              ? 2.5
+              : 2.1;
+        const z = computeUniformCameraZ(1.92, camera.fov, h, w, minWorldWidth);
+        camera.position.x = base.x;
+        camera.position.y = isDesktop
+          ? computeCameraYForScreenFrac(z, camera.fov, screenYFracRef.current ?? 0.5)
+          : base.y;
+        camera.position.z = z;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
       }

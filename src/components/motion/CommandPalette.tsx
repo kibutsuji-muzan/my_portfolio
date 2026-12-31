@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, MagnifyingGlass, Moon, Sun, X } from "@phosphor-icons/react";
+import { ArrowRight, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { DEFAULT_SECTION_ORDER, PROFILE } from "@/data/portfolio";
 import type { CharacterViewMode } from "./VoxelCharacter3D";
 
@@ -17,8 +17,6 @@ interface CommandItem {
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
-  theme: "dark" | "light";
-  onToggleTheme: () => void;
   sfxEnabled: boolean;
   onToggleSfx: () => void;
   onSelectViewMode: (view: CharacterViewMode) => void;
@@ -27,8 +25,6 @@ interface CommandPaletteProps {
 export function CommandPalette({
   open,
   onClose,
-  theme,
-  onToggleTheme,
   sfxEnabled,
   onToggleSfx,
   onSelectViewMode,
@@ -68,16 +64,6 @@ export function CommandPalette({
 
     const actionItems: CommandItem[] = [
       {
-        id: "action-theme",
-        label: theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
-        group: "Actions",
-        shortcut: "T",
-        run: () => {
-          onToggleTheme();
-          onClose();
-        },
-      },
-      {
         id: "action-sfx",
         label: sfxEnabled ? "Mute UI & 3D sound effects" : "Enable UI & 3D sound effects",
         group: "Actions",
@@ -107,7 +93,7 @@ export function CommandPalette({
     ];
 
     return [...sectionItems, ...characterItems, ...actionItems];
-  }, [onClose, onSelectViewMode, onToggleSfx, onToggleTheme, reduce, sfxEnabled, theme]);
+  }, [onClose, onSelectViewMode, onToggleSfx, reduce, sfxEnabled]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -176,7 +162,7 @@ export function CommandPalette({
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Jump to section, rotate 3D character, or toggle theme..."
+                placeholder="Jump to section, rotate 3D character, or run an action..."
                 aria-label="Search commands"
                 className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
               />
@@ -214,15 +200,7 @@ export function CommandPalette({
                         />
                       )}
                       <span className="relative z-10 flex items-center gap-3 text-[var(--text-primary)]">
-                        {item.id === "action-theme" ? (
-                          theme === "dark" ? (
-                            <Sun size={15} className="text-[var(--accent-ink)]" />
-                          ) : (
-                            <Moon size={15} className="text-[var(--accent-ink)]" />
-                          )
-                        ) : (
-                          <ArrowRight size={14} className="text-[var(--accent-ink)]" />
-                        )}
+                        <ArrowRight size={14} className="text-[var(--accent-ink)]" />
                         <span>{item.label}</span>
                       </span>
                       <span className="relative z-10 font-mono text-[11px] text-[var(--text-muted)]">

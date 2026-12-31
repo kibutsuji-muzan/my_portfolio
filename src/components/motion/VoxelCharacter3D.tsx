@@ -5,6 +5,8 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { type MotionValue, useReducedMotion } from "motion/react";
 import {
+  computeCameraYForScreenFrac,
+  computeUniformCameraZ,
   disposeClonedMaterials,
   loadCachedModel,
   observeVisibility,
@@ -24,8 +26,10 @@ interface VoxelCharacter3DProps {
   variant?: CharacterVariant;
   scrollProgress?: MotionValue<number>;
   sequenceActive?: boolean;
+  walkBack?: boolean;
   departActive?: boolean;
   reactionPulse?: number;
+  screenYFrac?: number;
   onCharacterInteract?: () => void;
   onUnavailable?: () => void;
 }
@@ -43,17 +47,23 @@ export function VoxelCharacter3D({
   variant = "hero",
   scrollProgress,
   sequenceActive = false,
+  walkBack = false,
   departActive = false,
   reactionPulse = 0,
+  screenYFrac,
   onCharacterInteract,
   onUnavailable,
 }: VoxelCharacter3DProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const viewModeRef = useRef<CharacterViewMode>(viewMode);
   const variantRef = useRef<CharacterVariant>(variant);
+  const screenYFracRef = useRef<number | undefined>(screenYFrac);
+  screenYFracRef.current = screenYFrac;
   const scrollProgressRef = useRef<MotionValue<number> | undefined>(scrollProgress);
   const sequenceActiveRef = useRef<boolean>(sequenceActive);
   const seqStartMsRef = useRef<number | null>(sequenceActive ? performance.now() : null);
+  const walkBackRef = useRef<boolean>(walkBack);
+  const walkBackStartMsRef = useRef<number | null>(walkBack ? performance.now() : null);
   const departActiveRef = useRef<boolean>(departActive);
   const departStartMsRef = useRef<number | null>(departActive ? performance.now() : null);
   const reactionStartMsRef = useRef<number | null>(null);
@@ -98,6 +108,19 @@ export function VoxelCharacter3D({
       seqStartMsRef.current = null;
     }
   }, [sequenceActive]);
+
+  useEffect(() => {
+    const prev = walkBackRef.current;
+    walkBackRef.current = walkBack;
+    if (walkBack && !prev) {
+      walkBackStartMsRef.current = performance.now();
+    } else if (!walkBack && prev) {
+      walkBackStartMsRef.current = null;
+      if (sequenceActiveRef.current) {
+        seqStartMsRef.current = performance.now();
+      }
+    }
+  }, [walkBack]);
 
   useEffect(() => {
     const prev = departActiveRef.current;
@@ -210,9 +233,9 @@ export function VoxelCharacter3D({
     // Subtle grounded contact shadow beneath Hero sneakers (soft translucent catcher, not harsh black blob)
     const shadowCatcherGeo = new THREE.PlaneGeometry(5, 5);
     shadowCatcherGeo.rotateX(-Math.PI / 2);
-    const shadowCatcherMat = new THREE.ShadowMaterial({ opacity: 0.3 });
+    const shadowCatcherMat = new THREE.ShadowMaterial({ opacity: 0.34 });
     const shadowCatcher = new THREE.Mesh(shadowCatcherGeo, shadowCatcherMat);
-    shadowCatcher.position.set(0, -0.89, 0);
+    shadowCatcher.position.set(0, -0.86, 0);
     shadowCatcher.receiveShadow = true;
     scene.add(shadowCatcher);
 
@@ -436,15 +459,17 @@ export function VoxelCharacter3D({
         const w = Math.max(100, entry.contentRect.width);
         const h = Math.max(100, entry.contentRect.height);
         camera.aspect = w / h;
-        // Tight uncropped framing so characters fill their lane cleanly without clipping hands, feet, or portal ribbons
+        // Uniform character scale (UNIFORM_CHARACTER_PX) inside full-bleed transparent canvases
         const isWaver = variantRef.current === "waver";
-        const baseZ = isWaver ? 3.35 : 3.45;
-        const minAspect = isWaver ? 0.72 : 0.92;
-        camera.position.y = isWaver ? 0.06 : 0.02;
-        camera.position.z =
-          camera.aspect < minAspect
-            ? baseZ * (minAspect / Math.max(camera.aspect, 0.52))
-            : baseZ;
+        const isDesktop = h >= 520;
+        const modelHeight = 1.76;
+        const minWidth = isWaver ? (isDesktop ? 0 : 2.0) : 1.35;
+        const z = computeUniformCameraZ(modelHeight, camera.fov, h, w, minWidth);
+        const yFrac = isDesktop
+          ? (screenYFracRef.current ?? (isWaver ? 0.45 : 0.76))
+          : 0.5;
+        camera.position.y = computeCameraYForScreenFrac(z, camera.fov, yFrac) + 0.03;
+        camera.position.z = z;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
       }
@@ -469,6 +494,8 @@ export function VoxelCharacter3D({
     let elapsed = 0;
     let lastTime = performance.now();
     let isVisible = true;
+    let prevRawProgress = 0;
+    let heroWalkDir: 1 | -1 = 1;
 
     const animateFrame = (now: number) => {
       if (!isVisible || disposed) {
@@ -501,6 +528,13 @@ export function VoxelCharacter3D({
         0,
         1
       );
+      const rawDelta = rawProgress - prevRawProgress;
+      prevRawProgress = rawProgress;
+      if (Math.abs(rawDelta) > 0.0006) {
+        heroWalkDir = rawDelta >= 0 ? 1 : -1;
+      } else if (rawProgress < 0.02) {
+        heroWalkDir = 1;
+      }
       const isWaver = variantRef.current === "waver";
       const seqElapsed =
         isWaver && seqStartMsRef.current !== null
@@ -552,6 +586,16 @@ export function VoxelCharacter3D({
           charVisible = false;
           portalOpen = 1 - smoothstep(2.85, 3.55, departElapsed);
         }
+      } else if (isWaver && !reduceRef.current && walkBackRef.current) {
+        // Turn left and walk briskly back across the NyayBhakt card on scroll up
+        const wbElapsed =
+          walkBackStartMsRef.current !== null
+            ? (now - walkBackStartMsRef.current) / 1000
+            : 0;
+        waverWalkWeight = smoothstep(0.0, 0.14, wbElapsed);
+        waverBodyTargetY = -1.05;
+        walkPhase = wbElapsed * 6.8;
+        waveWeight = 0;
       } else if (isWaver && !reduceRef.current && sequenceActiveRef.current) {
         if (seqElapsed < 0.4) {
           waverWalkWeight = 0;
@@ -623,13 +667,17 @@ export function VoxelCharacter3D({
           pivot.rotation.y += (waverBodyTargetY - pivot.rotation.y) * 0.14;
           pivot.rotation.x += (0.02 - pivot.rotation.x) * 0.14;
         } else if (heroWalkWeight > 0.02) {
-          // Turn toward the right exit as he walks out of Hero viewport
+          // Face right (+1.15) when walking out on scroll down, face left (-1.15) when returning on scroll up
           const exitTargetY = THREE.MathUtils.lerp(
             TARGET_ANGLES[viewModeRef.current].y,
-            1.15,
+            heroWalkDir * 1.15,
             heroWalkWeight
           );
-          pivot.rotation.y += (exitTargetY - pivot.rotation.y) * 0.16;
+          const diffY = Math.atan2(
+            Math.sin(exitTargetY - pivot.rotation.y),
+            Math.cos(exitTargetY - pivot.rotation.y)
+          );
+          pivot.rotation.y += diffY * 0.24;
           pivot.rotation.x += (0.03 - pivot.rotation.x) * 0.16;
         } else if (targetSnapRef.current.active) {
           const diffY =

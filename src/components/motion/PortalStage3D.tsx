@@ -5,6 +5,8 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { useInView, useReducedMotion } from "motion/react";
 import {
+  computeCameraYForScreenFrac,
+  computeUniformCameraZ,
   disposeClonedMaterials,
   loadCachedModel,
   observeVisibility,
@@ -30,6 +32,7 @@ interface PortalStage3DProps {
   theme: "dark" | "light";
   stackSignal?: StackInteractionSignal;
   className?: string;
+  screenYFrac?: number;
 }
 
 function smoothstep(edge0: number, edge1: number, x: number) {
@@ -98,6 +101,7 @@ export function PortalStage3D({
   theme,
   stackSignal,
   className,
+  screenYFrac,
 }: PortalStage3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasMountRef = useRef<HTMLDivElement>(null);
@@ -109,6 +113,8 @@ export function PortalStage3D({
   const clickReactStartRef = useRef<number | null>(null);
   const themeRef = useRef(theme);
   const modeRef = useRef(mode);
+  const screenYFracRef = useRef<number | undefined>(screenYFrac);
+  screenYFracRef.current = screenYFrac;
   const reduce = useReducedMotion();
   const reduceRef = useRef(Boolean(reduce));
   const [webglReady, setWebglReady] = useState(true);
@@ -232,7 +238,7 @@ export function PortalStage3D({
     scene.add(flamePointLight);
 
     // Portal position depends on stage: right side for departure, tucked cleanly left of desk for arrival
-    const portalX = modeRef.current === "departure" ? 0.78 : -0.72;
+    const portalX = modeRef.current === "departure" ? 0.78 : -0.92;
     portalPointLight.position.set(portalX, 0.05, 0.35);
 
     // Clipping plane aligned with the angled Nether Portal vortex plane so limbs never poke out or float detached
@@ -291,7 +297,7 @@ export function PortalStage3D({
     shadowCatcherGeo.rotateX(-Math.PI / 2);
     const shadowCatcherMat = new THREE.ShadowMaterial({ opacity: 0.38 });
     const shadowCatcher = new THREE.Mesh(shadowCatcherGeo, shadowCatcherMat);
-    shadowCatcher.position.set(0.4, -0.98, 0);
+    shadowCatcher.position.set(0.0, -0.98, 0);
     shadowCatcher.receiveShadow = true;
     scene.add(shadowCatcher);
 
@@ -303,7 +309,7 @@ export function PortalStage3D({
     } else if (modeRef.current === "arrival") {
       studioDesk = createStudioDeskDiorama();
       studioDesk.root.scale.setScalar(0.78);
-      studioDesk.root.position.set(0.22, -0.98, -0.06);
+      studioDesk.root.position.set(-0.18, -0.98, -0.06);
       studioDesk.root.rotation.y = 0;
       studioDesk.root.traverse((ch) => {
         if (ch instanceof THREE.Mesh) {
@@ -515,19 +521,27 @@ export function PortalStage3D({
         const w = Math.max(100, entry.contentRect.width);
         const h = Math.max(100, entry.contentRect.height);
         camera.aspect = w / h;
-        // Fitted camera headroom so Stage 9 waving hand/feet & full Stage 3 portal/desk/books/lamp fit uncropped
-        if (modeRef.current === "contact") {
-          camera.position.set(0, 0.14, 2.95);
-        } else {
-          camera.position.x = modeRef.current === "arrival" ? 0.08 : 0;
-          camera.position.y = modeRef.current === "arrival" ? 0.08 : 0.14;
-          const baseZ = modeRef.current === "arrival" ? 4.65 : 4.0;
-          const minAspect = modeRef.current === "arrival" ? 1.18 : 1.75;
-          camera.position.z =
-            camera.aspect < minAspect
-              ? baseZ * (minAspect / Math.max(camera.aspect, 0.82))
-              : baseZ;
-        }
+        const isDesktop = h >= 520;
+        const isContact = modeRef.current === "contact";
+        const modelHeight = isContact ? 1.82 : 1.94;
+        const z = computeUniformCameraZ(
+          modelHeight,
+          camera.fov,
+          h,
+          w,
+          isDesktop ? 0 : isContact ? 1.8 : 2.6
+        );
+        camera.position.x = 0;
+        camera.position.y = isDesktop
+          ? computeCameraYForScreenFrac(
+              z,
+              camera.fov,
+              screenYFracRef.current ?? (isContact ? 0.25 : 0.5)
+            ) + (isContact ? -0.14 : 0)
+          : isContact
+            ? 0.14
+            : 0.08;
+        camera.position.z = z;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
       }
@@ -595,7 +609,7 @@ export function PortalStage3D({
       let portalOpen = 0;
       let walkWeight = 0;
       let walkPhase = 0;
-      let bodyX = modeRef.current === "departure" ? -1.4 : modeRef.current === "contact" ? 0.04 : -1.05;
+      let bodyX = modeRef.current === "departure" ? -1.4 : modeRef.current === "contact" ? 0.04 : -1.25;
       let bodyYaw = modeRef.current === "contact" ? -0.22 : 0.95;
       let stepBounce = 0;
       let castArm = 0;
@@ -619,7 +633,7 @@ export function PortalStage3D({
           bodyYaw = 0.85;
         } else {
           portalOpen = 0;
-          bodyX = 0.15;
+          bodyX = -0.18;
           bodyYaw = 0.1;
           cigarRaise = 1;
           cigarLit = true;
@@ -656,24 +670,24 @@ export function PortalStage3D({
           // ARRIVAL: Open Portal -> Walk out to center -> Close Portal -> Stand & Light Cigar!
           if (t < 0.85) {
             portalOpen = smoothstep(0.0, 0.8, t);
-            bodyX = -1.15;
+            bodyX = -1.32;
             bodyYaw = 0.92;
           } else if (t < 3.05) {
             // Emerge cleanly walking out of portal at calm pace
             const u = smoothstep(0.85, 3.0, t);
             portalOpen = 1.0;
-            bodyX = THREE.MathUtils.lerp(-1.05, 0.22, u);
+            bodyX = THREE.MathUtils.lerp(-1.25, -0.18, u);
             bodyYaw = 0.92;
             walkWeight = smoothstep(0.85, 1.15, t) * (1 - smoothstep(2.8, 3.05, t));
             walkPhase = (t - 0.85) * 6.2;
           } else if (t < 3.85) {
             // Stop in center and turn to face viewer while portal closes behind
-            bodyX = 0.22;
+            bodyX = -0.18;
             bodyYaw = THREE.MathUtils.lerp(0.92, 0.1, smoothstep(3.05, 3.7, t));
             portalOpen = 1 - smoothstep(3.05, 3.75, t);
           } else if (t < 6.45) {
             // Stand calmly, lift cigar to mouth + open lighter flame to light it!
-            bodyX = 0.22;
+            bodyX = -0.18;
             bodyYaw = 0.1;
             portalOpen = 0;
             cigarRaise = smoothstep(3.85, 4.45, t);
@@ -682,7 +696,7 @@ export function PortalStage3D({
             cigarLit = t >= 4.85;
           } else {
             // Relaxed idle: lighter tucked away, periodic casual cigar puff + floating smoke
-            bodyX = 0.22;
+            bodyX = -0.18;
             bodyYaw = 0.1;
             portalOpen = 0;
             cigarLit = true;

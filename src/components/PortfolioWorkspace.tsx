@@ -22,10 +22,8 @@ import { GithubSection } from "./sections/GithubSection";
 import { AchievementsSection } from "./sections/AchievementsSection";
 import { ContactSection } from "./sections/ContactSection";
 
-const STORAGE_THEME_KEY = "kairo-portfolio-theme-v1";
-
 export function PortfolioWorkspace() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const theme = "dark" as const;
   const [sfxEnabled, setSfxState] = useState(false);
   const [characterView, setCharacterView] = useState<CharacterViewMode>("hero");
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -37,15 +35,8 @@ export function PortfolioWorkspace() {
   });
 
   useEffect(() => {
+    document.documentElement.setAttribute("data-theme", "dark");
     try {
-      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
-      if (savedTheme === "light" || savedTheme === "dark") {
-        setTheme(savedTheme);
-        document.documentElement.setAttribute("data-theme", savedTheme);
-      } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-        setTheme("light");
-        document.documentElement.setAttribute("data-theme", "light");
-      }
       const savedSfx = localStorage.getItem(STORAGE_SFX_KEY);
       if (savedSfx === "true") {
         setSfxState(true);
@@ -64,20 +55,6 @@ export function PortfolioWorkspace() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-
-  const setThemeMode = (next: "dark" | "light") => {
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem(STORAGE_THEME_KEY, next);
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
-  const toggleTheme = () => {
-    setThemeMode(theme === "dark" ? "light" : "dark");
-  };
 
   const toggleSfx = () => {
     const next = !sfxEnabled;
@@ -118,13 +95,12 @@ export function PortfolioWorkspace() {
           <SnapBounceSection
             id="hero"
             mountAnimate
+            className="!pt-0 !pb-0"
             backgroundSlot={<WatercolourBackdrop theme={theme} />}
           >
             <HeroSection
               theme={theme}
-              onSetTheme={setThemeMode}
               viewMode={characterView}
-              onChangeViewMode={setCharacterView}
               onOpenPalette={() => setPaletteOpen(true)}
             />
           </SnapBounceSection>
@@ -188,8 +164,6 @@ export function PortfolioWorkspace() {
         <CommandPalette
           open={paletteOpen}
           onClose={() => setPaletteOpen(false)}
-          theme={theme}
-          onToggleTheme={toggleTheme}
           sfxEnabled={sfxEnabled}
           onToggleSfx={toggleSfx}
           onSelectViewMode={setCharacterView}

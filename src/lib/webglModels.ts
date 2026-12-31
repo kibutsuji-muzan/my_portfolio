@@ -145,6 +145,38 @@ export function observeVisibility(
   return () => observer.disconnect();
 }
 
+/**
+ * Shared desktop target height in CSS pixels so the 3D voxel character renders at the
+ * exact same visual size across every full-bleed section.
+ */
+export const UNIFORM_CHARACTER_PX = 320;
+
+export function computeUniformCameraZ(
+  modelWorldHeight: number,
+  fovDeg: number,
+  canvasHeightPx: number,
+  canvasWidthPx: number,
+  minWorldWidth = 0
+): number {
+  const fovRad = (fovDeg * Math.PI) / 180;
+  const twoTan = 2 * Math.tan(fovRad / 2);
+  const targetPx = Math.min(UNIFORM_CHARACTER_PX, canvasHeightPx * 0.72);
+  const zForHeight = modelWorldHeight / Math.max(0.2, targetPx / Math.max(canvasHeightPx, 1)) / twoTan;
+  const aspect = Math.max(0.45, canvasWidthPx / Math.max(canvasHeightPx, 1));
+  const zForWidth = minWorldWidth > 0 ? minWorldWidth / (twoTan * aspect) : 0;
+  return Math.max(zForHeight, zForWidth);
+}
+
+/** Places model center (y=0) at screenYFrac (0=top, 0.5=middle, 1=bottom) of the canvas. */
+export function computeCameraYForScreenFrac(
+  cameraZ: number,
+  fovDeg: number,
+  screenYFrac: number
+): number {
+  const visibleWorldHeight = 2 * cameraZ * Math.tan(((fovDeg * Math.PI) / 180) / 2);
+  return (screenYFrac - 0.5) * visibleWorldHeight;
+}
+
 /** Viewport-pools WebGL mount lifecycle so distant sections free their WebGL context cleanly. */
 export function observeMountWindow(
   el: HTMLElement,

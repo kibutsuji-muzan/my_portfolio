@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowCounterClockwise, DotsSixVertical } from "@phosphor-icons/react";
 import { STACK_TILES } from "@/data/portfolio";
@@ -91,8 +92,19 @@ export function StackSection({ onInteract }: StackSectionProps) {
       <div
         ref={canvasRef}
         key={resetKey}
-        className="mt-4 grid grid-cols-1 gap-3 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 md:grid-cols-6"
+        className="relative mt-4 grid grid-cols-1 gap-3 overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 md:grid-cols-6"
       >
+        <Image
+          src="/images/sections/stack-desk.webp"
+          alt="Dark walnut desk with matte mechanical keyboard and smartphone"
+          fill
+          sizes="(max-width: 1280px) 100vw, 1224px"
+          className="pointer-events-none object-cover object-center opacity-[0.18]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#120F0D]/60 via-[#120F0D]/45 to-[#120F0D]/75"
+        />
         {visibleTiles.map((tile) => {
           const colSpan =
             tile.span === "wide" ? "md:col-span-3" : "md:col-span-2";
@@ -110,7 +122,7 @@ export function StackSection({ onInteract }: StackSectionProps) {
               }}
               whileHover={reduce ? undefined : { y: -2 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
-              className={`${colSpan} ${
+              className={`${colSpan} relative z-10 ${
                 reduce ? "" : "cursor-grab active:cursor-grabbing"
               }`}
             >

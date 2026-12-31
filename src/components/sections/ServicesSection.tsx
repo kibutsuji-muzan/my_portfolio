@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
@@ -35,33 +36,35 @@ export function ServicesSection({ theme = "dark", onRequestService }: ServicesSe
   const reduce = useReducedMotion();
 
   return (
-    <section className="mx-auto w-full max-w-[1320px] px-4 py-2 sm:px-6 lg:px-12">
-      <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
-        <div className="max-w-[54ch]">
-          <ShadowText
-            as="h2"
-            reach={0.48}
-            className="font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl"
-          >
-            Services
-          </ShadowText>
-          <p className="mt-1 text-sm text-[var(--text-secondary)] sm:text-base">
-            Engineering capabilities across mobile, backend APIs, and AI-enabled products. Click any scope to pre-fill a project inquiry.
-          </p>
-        </div>
+    <section className="relative flex w-full flex-col justify-center overflow-x-clip lg:h-full">
+      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col justify-center lg:h-full">
+      <div className="relative z-20 w-full px-4 py-2 sm:px-6 lg:px-12">
+        <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end lg:pr-[420px]">
+          <div className="max-w-[54ch] lg:py-16">
+            <ShadowText
+              as="h2"
+              reach={0.48}
+              className="font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl"
+            >
+              Services
+            </ShadowText>
+            <p className="mt-1 text-sm text-[var(--text-secondary)] sm:text-base">
+              Engineering capabilities across mobile, backend APIs, and AI-enabled products. Click any scope to pre-fill a project inquiry.
+            </p>
+          </div>
 
-        <div className="flex w-full justify-center lg:w-auto lg:justify-end">
-          <SectionCompanion3D
-            mode="services"
-            theme={theme}
-            seated
-            actionTrigger={svcPulse}
-            stageIndex={hoveredIdx}
-            ariaLabel={`Package Architect 3D character showcasing ${SERVICES[hoveredIdx]?.title ?? "services"}`}
-            className="h-[190px] w-[290px] lg:h-[235px] lg:w-[345px]"
-          />
+          <div className="flex w-full justify-center lg:hidden">
+            <SectionCompanion3D
+              mode="services"
+              theme={theme}
+              seated
+              actionTrigger={svcPulse}
+              stageIndex={hoveredIdx}
+              ariaLabel={`Package Architect 3D character showcasing ${SERVICES[hoveredIdx]?.title ?? "services"}`}
+              className="h-[260px] w-[320px]"
+            />
+          </div>
         </div>
-      </div>
 
       {/* Asymmetric 5-tile Bento Grid */}
       <div className="relative mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-12">
@@ -97,6 +100,37 @@ export function ServicesSection({ theme = "dark", onRequestService }: ServicesSe
               className={`${spanClass} flex flex-col`}
             >
               <SpotlightCard
+                backdrop={
+                  idx === 0 ? (
+                    <>
+                      <Image
+                        src="/images/sections/services-mobile.webp"
+                        alt="Matte-black frameless smartphones on dark slate stone"
+                        fill
+                        sizes="(max-width: 1024px) 92vw, 680px"
+                        className="pointer-events-none object-cover object-right opacity-[0.34]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1B1613]/95 via-[#1B1613]/72 to-[#1B1613]/25"
+                      />
+                    </>
+                  ) : idx === 2 ? (
+                    <>
+                      <Image
+                        src="/images/sections/services-api.webp"
+                        alt="Precision dark anodized aluminum heatsink fins and braided cables"
+                        fill
+                        sizes="(max-width: 1024px) 92vw, 400px"
+                        className="pointer-events-none object-cover object-center opacity-[0.3]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#251E1A]/94 via-[#251E1A]/75 to-[#251E1A]/45"
+                      />
+                    </>
+                  ) : undefined
+                }
                 className={`${surfaceClass} h-full rounded-[16px] border p-4 sm:p-5`}
               >
                 <div className="flex h-full flex-col justify-between gap-3">
@@ -162,6 +196,22 @@ export function ServicesSection({ theme = "dark", onRequestService }: ServicesSe
             </motion.article>
           );
         })}
+      </div>
+      </div>
+
+      {/* Desktop full-bleed Package Architect 3D companion anchored inside max-w container */}
+      <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-12 lg:z-10 lg:h-full lg:w-[460px]">
+        <SectionCompanion3D
+          mode="services"
+          theme={theme}
+          seated
+          screenYFrac={0.22}
+          actionTrigger={svcPulse}
+          stageIndex={hoveredIdx}
+          ariaLabel={`Package Architect 3D character showcasing ${SERVICES[hoveredIdx]?.title ?? "services"}`}
+          className="h-full w-full"
+        />
+      </div>
       </div>
     </section>
   );

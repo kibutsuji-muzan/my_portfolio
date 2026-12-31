@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { CaretDown } from "@phosphor-icons/react";
 import { EXPERIENCES } from "@/data/portfolio";
@@ -44,7 +45,9 @@ export function ExperienceSection({ theme = "dark" }: ExperienceSectionProps) {
   };
 
   return (
-    <section className="mx-auto w-full max-w-[1320px] px-4 py-2 sm:px-6 lg:px-12">
+    <section className="relative flex w-full flex-col justify-center overflow-x-clip lg:h-full">
+      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col justify-center lg:h-full">
+      <div className="relative z-20 w-full px-4 py-2 sm:px-6 lg:px-12 lg:pr-[390px]">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <ShadowText
@@ -101,17 +104,32 @@ export function ExperienceSection({ theme = "dark" }: ExperienceSectionProps) {
                   />
 
                   <div
-                    className={`rounded-[14px] border transition-colors ${
+                    className={`relative overflow-hidden rounded-[14px] border transition-colors ${
                       isOpen
                         ? "border-[var(--accent-ink)]/70 bg-[var(--bg-elevated)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
                     }`}
                   >
+                    {isOpen && (
+                      <>
+                        <Image
+                          src="/images/sections/experience-studio.webp"
+                          alt="Dim evening studio desk with ultrawide monitor and brass pen"
+                          fill
+                          sizes="(max-width: 1024px) 92vw, 760px"
+                          className="pointer-events-none object-cover object-right opacity-[0.18]"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#251E1A]/95 via-[#251E1A]/85 to-[#251E1A]/55"
+                        />
+                      </>
+                    )}
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => toggleRole(exp.id, idx)}
-                      className="flex w-full flex-col items-start justify-between gap-2 px-4 py-3 text-left sm:flex-row sm:items-center sm:px-5 sm:py-3.5"
+                      className="relative z-10 flex w-full flex-col items-start justify-between gap-2 px-4 py-3 text-left sm:flex-row sm:items-center sm:px-5 sm:py-3.5"
                     >
                     <div>
                       <div className="font-mono text-[11px] text-[var(--accent-ink)]">
@@ -148,7 +166,7 @@ export function ExperienceSection({ theme = "dark" }: ExperienceSectionProps) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
                         transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-                        className="border-t border-[var(--border-subtle)] px-4 pt-3 pb-4 sm:px-5"
+                        className="relative z-10 border-t border-[var(--border-subtle)] px-4 pt-3 pb-4 sm:px-5"
                       >
                         <p className="max-w-[70ch] text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                           {exp.summary}
@@ -230,9 +248,9 @@ export function ExperienceSection({ theme = "dark" }: ExperienceSectionProps) {
         </div>
       </div>
 
-        {/* Timeline Explorer 3D companion */}
+        {/* Mobile Timeline Explorer 3D companion */}
         {!companionUnavailable && (
-        <div className="flex flex-col items-center overflow-visible lg:w-[325px] lg:shrink-0">
+        <div className="flex flex-col items-center overflow-visible lg:hidden">
           <SectionCompanion3D
             mode="experience"
             theme={theme}
@@ -240,13 +258,34 @@ export function ExperienceSection({ theme = "dark" }: ExperienceSectionProps) {
             stageIndex={activeRoleIdx}
             onUnavailable={() => setCompanionUnavailable(true)}
             ariaLabel="Timeline Explorer 3D character inspecting experience roles with gears, lightbulb, laptop, and phone"
-            className="h-[260px] w-[300px] sm:h-[310px] sm:w-[335px]"
+            className="h-[310px] w-[335px]"
           />
           <span className="-mt-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-0.5 font-mono text-[10px] text-[var(--accent-ink)]">
             {EXPERIENCES[activeRoleIdx]?.company}
           </span>
         </div>
         )}
+      </div>
+      </div>
+
+      {/* Desktop full-bleed Timeline Explorer 3D companion anchored inside max-w container */}
+      {!companionUnavailable && (
+        <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-4 lg:z-10 lg:h-full lg:w-[430px]">
+          <SectionCompanion3D
+            mode="experience"
+            theme={theme}
+            screenYFrac={0.5}
+            actionTrigger={expPulse}
+            stageIndex={activeRoleIdx}
+            onUnavailable={() => setCompanionUnavailable(true)}
+            ariaLabel="Timeline Explorer 3D character inspecting experience roles with gears, lightbulb, laptop, and phone"
+            className="h-full w-full"
+          />
+          <span className="absolute bottom-[22%] left-1/2 -translate-x-1/2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-0.5 font-mono text-[10px] text-[var(--accent-ink)]">
+            {EXPERIENCES[activeRoleIdx]?.company}
+          </span>
+        </div>
+      )}
       </div>
     </section>
   );

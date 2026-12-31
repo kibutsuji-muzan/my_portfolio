@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { ArrowsClockwise, ArrowUpRight, Check, Copy, Star } from "@phosphor-icons/react";
 import type { GitHubPayload } from "@/app/api/github/route";
 import { AnimateNumber } from "@/components/motion/AnimateNumber";
@@ -89,8 +90,10 @@ export function GithubSection({ theme = "dark" }: GithubSectionProps) {
     : 0;
 
   return (
-    <section className="mx-auto w-full max-w-[1320px] px-4 py-2 sm:px-6 lg:px-12">
-      <div className="flex flex-col items-start justify-between gap-2 lg:flex-row lg:items-center">
+    <section className="relative flex w-full flex-col justify-center overflow-x-clip lg:h-full">
+      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col justify-center lg:h-full">
+      <div className="relative z-20 w-full px-4 py-2 sm:px-6 lg:px-12">
+      <div className="flex flex-col items-start justify-between gap-2 lg:flex-row lg:items-center lg:pr-[290px]">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
           <div>
             <ShadowText
@@ -149,22 +152,20 @@ export function GithubSection({ theme = "dark" }: GithubSectionProps) {
           </div>
         </div>
 
-        <div className="hidden lg:block">
-          <SectionCompanion3D
-            mode="github"
-            theme={theme}
-            seated
-            actionTrigger={ghPulse}
-            accentHex={LANG_HEX[selectedLang] ?? 0x34d399}
-            ariaLabel={`Commit Builder 3D character seated holding GitHub mark with open boxes, laptop, phone, and monitor for ${selectedLang}`}
-            className="h-[158px] w-[340px]"
-          />
-        </div>
+        <div className="hidden" />
       </div>
 
-      <div className="relative mt-3 grid grid-cols-1 gap-3.5 lg:grid-cols-12">
+      <div className="relative mt-3 grid grid-cols-1 gap-3 lg:grid-cols-12 lg:pr-[290px]">
         {/* Left Live Telemetry & Language Breakdown */}
-        <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:col-span-4">
+        <div className="relative overflow-hidden rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:col-span-4">
+          <Image
+            src="/images/projects/story-showcase-flow.webp"
+            alt="Storia SDK timeline and insights screens preview"
+            fill
+            sizes="(max-width: 1024px) 92vw, 320px"
+            className="pointer-events-none object-cover object-center opacity-[0.1]"
+          />
+          <div className="relative z-10">
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
@@ -282,6 +283,7 @@ export function GithubSection({ theme = "dark" }: GithubSectionProps) {
               ))
             )}
           </div>
+          </div>
         </div>
 
         {/* Right Live Public Repository Cards (3×2 compact grid) */}
@@ -362,6 +364,22 @@ export function GithubSection({ theme = "dark" }: GithubSectionProps) {
           defaultFlat={false}
           onViewChange={() => playSfx("click")}
         />
+      </div>
+      </div>
+
+      {/* Desktop full-bleed Commit Builder 3D companion anchored inside max-w container */}
+      <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-4 lg:z-10 lg:h-full lg:w-[340px]">
+        <SectionCompanion3D
+          mode="github"
+          theme={theme}
+          seated
+          screenYFrac={0.34}
+          actionTrigger={ghPulse}
+          accentHex={LANG_HEX[selectedLang] ?? 0x34d399}
+          ariaLabel={`Commit Builder 3D character seated holding GitHub mark with open boxes, laptop, phone, and monitor for ${selectedLang}`}
+          className="h-full w-full"
+        />
+      </div>
       </div>
     </section>
   );

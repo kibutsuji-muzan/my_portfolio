@@ -5,10 +5,11 @@ import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from "mot
 
 interface SpotlightCardProps {
   children: ReactNode;
+  backdrop?: ReactNode;
   className?: string;
 }
 
-export function SpotlightCard({ children, className = "" }: SpotlightCardProps) {
+export function SpotlightCard({ children, backdrop, className = "" }: SpotlightCardProps) {
   const mouseX = useMotionValue(-999);
   const mouseY = useMotionValue(-999);
   const reduce = useReducedMotion();
@@ -29,6 +30,7 @@ export function SpotlightCard({ children, className = "" }: SpotlightCardProps) 
       }}
       className={`group relative overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.32)] transition-shadow duration-200 hover:shadow-[0_20px_42px_rgba(0,0,0,0.44)] ${className}`}
     >
+      {backdrop}
       {!reduce && (
         <motion.div
           aria-hidden="true"

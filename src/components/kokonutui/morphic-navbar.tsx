@@ -318,7 +318,7 @@ function Segment({
       <NavLink
         aria-current={current ? "page" : undefined}
         className={cn(
-          "relative flex h-9 items-center whitespace-nowrap rounded-xl px-3.5 font-medium text-[13px] shadow-[0_8px_22px_rgba(0,0,0,0.20)] transition-colors duration-150",
+          "relative flex h-9 items-center whitespace-nowrap rounded-xl px-3.5 font-medium text-[13px] transition-colors duration-150",
           SURFACE,
           FOCUS_RING,
           highlighted

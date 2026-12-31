@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowsOutSimple, Check, Database, Drop, MagnifyingGlass, ShoppingBag } from "@phosphor-icons/react";
 import type { ProjectItem } from "@/data/portfolio";
@@ -46,11 +47,57 @@ export function ProjectStageshowPreview({ project }: { project: ProjectItem }) {
   const [editorTransform, setEditorTransform] = useState<"idle" | "tilt" | "zoom">("idle");
   const [cacheMode, setCacheMode] = useState<"network" | "cached">("cached");
   const [cartStep, setCartStep] = useState<"catalog" | "bag" | "checkout">("bag");
+  const [shotIdx, setShotIdx] = useState(0);
+
+  useEffect(() => {
+    setShotIdx(0);
+  }, [project.id]);
+
+  const gallery = project.gallery ?? [{ src: project.image, alt: project.imageAlt, caption: project.title }];
+  const activeShot = gallery[shotIdx] ?? gallery[0];
+
+  const galleryStrip = (
+    <div className="mt-5 overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
+      <div className="relative h-56 w-full overflow-hidden bg-[var(--bg-elevated)] sm:h-64">
+        <Image
+          key={activeShot.src}
+          src={activeShot.src}
+          alt={activeShot.alt}
+          fill
+          sizes="(max-width: 768px) 92vw, 700px"
+          className="object-contain p-2"
+        />
+      </div>
+      {gallery.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+          {gallery.map((shot, idx) => (
+            <button
+              key={shot.src}
+              type="button"
+              onClick={() => {
+                setShotIdx(idx);
+                playSfx("click");
+              }}
+              className={`rounded-full px-3 py-1 font-mono text-[10px] transition-colors ${
+                idx === shotIdx
+                  ? "bg-[var(--accent-primary)] font-semibold text-[var(--accent-on-primary)]"
+                  : "border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {shot.caption}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 
   if (project.id === "nyaybhakt") {
     const active = NYAY_CASES[nyayIdx];
     return (
-      <div className="mt-5 overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
+      <>
+        {galleryStrip}
+        <div className="mt-4 overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5">
           <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--text-primary)]">
             <Database size={13} className="text-[var(--accent-ink)]" />
@@ -111,6 +158,7 @@ export function ProjectStageshowPreview({ project }: { project: ProjectItem }) {
           </motion.div>
         </div>
       </div>
+      </>
     );
   }
 
@@ -128,7 +176,9 @@ export function ProjectStageshowPreview({ project }: { project: ProjectItem }) {
     const chosen = VIAL_OPTIONS.filter((v) => selectedVials.includes(v.id));
 
     return (
-      <div className="mt-5 overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
+      <>
+        {galleryStrip}
+        <div className="mt-4 overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5">
           <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--text-primary)]">
             <Drop size={13} className="text-[var(--accent-ink)]" />
@@ -184,12 +234,15 @@ export function ProjectStageshowPreview({ project }: { project: ProjectItem }) {
           </div>
         </div>
       </div>
+      </>
     );
   }
 
   if (project.id === "story-editor") {
     return (
-      <div className="mt-5 overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
+      <>
+        {galleryStrip}
+        <div className="mt-4 overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5">
           <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--text-primary)]">
             <ArrowsOutSimple size={13} className="text-[var(--accent-ink)]" />
@@ -232,11 +285,14 @@ export function ProjectStageshowPreview({ project }: { project: ProjectItem }) {
           </motion.div>
         </div>
       </div>
+      </>
     );
   }
 
   return (
-    <div className="mt-5 overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
+    <>
+      {galleryStrip}
+      <div className="mt-4 overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]">
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5">
         <span className="flex items-center gap-2 font-mono text-[11px] text-[var(--text-primary)]">
           <ShoppingBag size={13} className="text-[var(--accent-ink)]" />
@@ -308,5 +364,6 @@ export function ProjectStageshowPreview({ project }: { project: ProjectItem }) {
         )}
       </div>
     </div>
+    </>
   );
 }

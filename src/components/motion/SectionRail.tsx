@@ -43,7 +43,7 @@ export function SectionRail() {
   return (
     <nav
       aria-label="Section quick jump"
-      className="fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
+      className="pointer-events-none fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
     >
       {DEFAULT_SECTION_ORDER.map((sec) => {
         const active = sec.id === activeId;
@@ -60,10 +60,10 @@ export function SectionRail() {
             aria-label={`Jump to ${sec.label}`}
             aria-current={active ? "location" : undefined}
             title={sec.label}
-            className="group flex items-center gap-2 py-0.5 focus-visible:outline-2 focus-visible:outline-[var(--accent-ink)]"
+            className="group pointer-events-auto relative flex h-4 w-4 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[var(--accent-ink)]"
           >
             <span
-              className="pointer-events-none rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-primary)] opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+              className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-primary)] opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
             >
               {sec.label}
             </span>

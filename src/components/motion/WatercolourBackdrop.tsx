@@ -6,7 +6,7 @@ import { animate, motionValue, useReducedMotion } from "motion/react";
 import { observeVisibility } from "@/lib/webglModels";
 
 interface WatercolourBackdropProps {
-  theme: "dark" | "light";
+  theme?: "dark" | "light";
 }
 
 const VERTEX_SHADER = /* glsl */ `
@@ -146,14 +146,13 @@ const FRAGMENT_SHADER = /* glsl */ `
  * Inspired by Motion's Ocarina watercolour showcase: spring-driven brush reveal,
  * multi-band pointer parallax, feathered pigment-bleed border, and theme-aware glazing.
  */
-export function WatercolourBackdrop({ theme }: WatercolourBackdropProps) {
+export function WatercolourBackdrop({ theme = "dark" }: WatercolourBackdropProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const reduceRef = useRef(Boolean(reduce));
-  const themeRef = useRef(theme);
   const [webglOk, setWebglOk] = useState(true);
+  void theme;
 
-  const lightMvRef = useRef(motionValue(theme === "light" ? 1 : 0));
   const revealMvRef = useRef(motionValue(reduce ? 1 : 0));
   const focusMvRef = useRef(motionValue(0));
 
@@ -163,15 +162,6 @@ export function WatercolourBackdrop({ theme }: WatercolourBackdropProps) {
       revealMvRef.current.jump(1);
     }
   }, [reduce]);
-
-  useEffect(() => {
-    themeRef.current = theme;
-    const ctrl = animate(lightMvRef.current, theme === "light" ? 1 : 0, {
-      duration: reduceRef.current ? 0 : 0.42,
-      ease: [0.22, 1, 0.36, 1],
-    });
-    return () => ctrl.stop();
-  }, [theme]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -210,7 +200,7 @@ export function WatercolourBackdrop({ theme }: WatercolourBackdropProps) {
       uReveal: { value: reduceRef.current ? 1 : 0 },
       uFocus: { value: 0 },
       uTime: { value: 0 },
-      uLightMode: { value: themeRef.current === "light" ? 1 : 0 },
+      uLightMode: { value: 0 },
       uTexReady: { value: 0 },
     };
 
@@ -329,7 +319,7 @@ export function WatercolourBackdrop({ theme }: WatercolourBackdropProps) {
       uniforms.uPointer.value.copy(curPtr);
       uniforms.uReveal.value = revealMvRef.current.get();
       uniforms.uFocus.value = focusMvRef.current.get();
-      uniforms.uLightMode.value = lightMvRef.current.get();
+      uniforms.uLightMode.value = 0;
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(tick);
@@ -372,7 +362,7 @@ export function WatercolourBackdrop({ theme }: WatercolourBackdropProps) {
         className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center"
         style={{
           backgroundImage: `url('/images/hero-watercolour.jpg')`,
-          opacity: theme === "light" ? 0.5 : 0.28,
+          opacity: 0.28,
         }}
       />
     );

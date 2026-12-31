@@ -23,6 +23,10 @@ export const PROFILE = {
   role: "Software Engineer",
   location: "Lucknow, Uttar Pradesh, India",
   email: "ansari.kaifi7348@gmail.com",
+  whatsapp: "+919580952449",
+  whatsappUrl: "https://wa.me/919580952449",
+  instagramHandle: "kaifi___ansari",
+  instagramUrl: "https://instagram.com/kaifi___ansari",
   githubUsername: "kibutsuji-muzan",
   githubUrl: "https://github.com/kibutsuji-muzan",
   summary:
@@ -50,6 +54,9 @@ export interface ProjectItem {
   architecture: string;
   highlights: string[];
   stack: string[];
+  image: string;
+  imageAlt: string;
+  gallery?: { src: string; alt: string; caption: string }[];
   websiteUrl?: string;
   playStoreUrl?: string;
   repoUrl?: string;
@@ -59,27 +66,70 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     id: "story-editor",
-    title: "Story Editor Package",
-    category: "Flutter Package",
+    title: "Storia SDK",
+    category: "Flutter SDK",
     summary:
-      "Designed and developed a reusable Flutter package for story creation and media editing with text overlays, transformations, gesture controls, and plugin-based architecture.",
+      "Composable Flutter story editor, timeline engine, interactive viewer, and owner insights SDK (story_editor) with plugin-first architecture.",
     architecture:
-      "Modular Flutter package built around Matrix4 gesture transformations, extensible layer plugins, and decoupled media export workflows so host apps can embed story editing with minimal boilerplate.",
-    highlights: ["Plugin-based architecture", "Matrix4 gesture controls", "Reusable Dart package"],
-    stack: ["Flutter", "Dart", "Matrix4 Gestures", "State Management"],
+      "Three modular pieces (editor.dart, viewer.dart, owner.dart) built around Matrix4 gesture controls, serializable JSON/PNG layers, zero hardcoded backend, and live poll/slider/reaction widgets.",
+    highlights: ["Plugin-first architecture", "Timeline + Matrix4 editor", "Owner insights & polls"],
+    stack: ["Flutter", "Dart", "Matrix4", "JSON Export"],
+    image: "/images/projects/story-banner.webp",
+    imageAlt: "Storia SDK Flutter showcase displaying story editor, viewer, and timeline screens",
+    gallery: [
+      {
+        src: "/images/projects/story-banner.webp",
+        alt: "Storia SDK overview banner with interactive poll and timeline editor",
+        caption: "Overview · Editor, Viewer & Timeline",
+      },
+      {
+        src: "/images/projects/story-showcase-editor.webp",
+        alt: "Storia SDK editing rail, widget picker, poll composer, and addons screens",
+        caption: "Editing Rail & Poll Composer",
+      },
+      {
+        src: "/images/projects/story-showcase-flow.webp",
+        alt: "Storia SDK timeline editor, interactive viewer, owner mode, and activity insights",
+        caption: "Playback, Owner Mode & Insights",
+      },
+    ],
     repoUrl: "https://github.com/kibutsuji-muzan/story_editor",
     repoSlug: "kibutsuji-muzan/story_editor",
   },
   {
     id: "nyaybhakt",
     title: "NyayBhakt",
-    category: "Flutter + Offline Legal OS",
+    category: "Offline Legal OS",
     summary:
-      "Search 18,869+ Indian legal statutes instantly with zero internet connection—built for courtroom reliability with Flutter and SQLite FTS5.",
+      "18,872+ official Indian bare acts & Gazette PDFs indexed offline via SQLite FTS5—with 672 verified BNS/IPC mappings and 12 courtroom modules.",
     architecture:
-      "Local-first Flutter and SQLite FTS5 WAL engine engineered for zero-reception courtroom use, paired with deterministic IPC/CrPC/IEA to BNS/BNSS/BSA statutory crosswalks and Chamber OS matter tracking.",
-    highlights: ["18,869+ offline statutes", "SQLite FTS5 search", "IPC to BNS converter"],
+      "Local-first Flutter and SQLite FTS5 WAL engine engineered for zero-reception courtroom reliability (<0.2ms queries), Dual-Mode native text + official Gazette PDFs, Case Path procedure tracker, and Chamber OS team docket.",
+    highlights: ["18,872+ offline statutes", "672 BNS/IPC mappings", "12 courtroom modules"],
     stack: ["Flutter", "Dart", "SQLite FTS5", "Offline-First"],
+    image: "/images/projects/nyaybhakt-play-banner.webp",
+    imageAlt: "NyayBhakt Google Play showcase displaying Bare Acts, BNS converter, Trial Insights, and Gazette PDFs",
+    gallery: [
+      {
+        src: "/images/projects/nyaybhakt-play-banner.webp",
+        alt: "NyayBhakt 4-panel Play Store showcase",
+        caption: "Play Store Suite (v1.2.1)",
+      },
+      {
+        src: "/images/projects/nyaybhakt-screen-1.webp",
+        alt: "NyayBhakt Bare Acts offline library mobile UI",
+        caption: "Offline Bare Acts Vault",
+      },
+      {
+        src: "/images/projects/nyaybhakt-screen-5.webp",
+        alt: "NyayBhakt BNS to IPC one-tap criminal code converter UI",
+        caption: "BNS ↔ IPC Converter",
+      },
+      {
+        src: "/images/projects/nyaybhakt-screen-2.webp",
+        alt: "NyayBhakt 12 courtroom modules dashboard UI",
+        caption: "12 Courtroom Modules",
+      },
+    ],
     websiteUrl: "https://nyaybhakt.com",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.ank3r.nyayapath",
   },
@@ -88,11 +138,35 @@ export const PROJECTS: ProjectItem[] = [
     title: "AnsarOud",
     category: "E-Commerce + Mobile",
     summary:
-      "Artisanal Lucknow perfumery platform featuring a custom discovery coffret builder, interactive olfactory fingerprint spectrum, and mobile companion app.",
+      "Artisanal Lucknow perfumery platform (35% oil extraits & Deg-Bhapka distillation) with custom 4×10ml discovery coffret builder and mobile app.",
     architecture:
-      "Full-stack commerce storefront and Flutter client (`demo-ansaroud` + `demo-ansaroud-api`) supporting bespoke 10ml coffret bundling, chromatographic scent timelines, and catalog APIs.",
-    highlights: ["Custom coffret builder", "Olfactory spectrum UI", "Storefront + API"],
+      "Full-stack commerce storefront (ansaroud.com) and Flutter companion client (demo-ansaroud + demo-ansaroud-api) powering 18+ hr extrait catalogs, custom discovery coffrets, and olfactory notes APIs.",
+    highlights: ["35% oil extrait catalog", "4×10ml coffret builder", "Storefront + Flutter app"],
     stack: ["Next.js", "Flutter", "TypeScript", "REST APIs"],
+    image: "/images/projects/ansaroud-adl.webp",
+    imageAlt: "AnsarOud ADL extrait bottle photographed on dark stone with botanicals",
+    gallery: [
+      {
+        src: "/images/projects/ansaroud-adl.webp",
+        alt: "AnsarOud ADL Extrait de Parfum flacon on slate with juniper berries and blossoms",
+        caption: "ADL · 35% Extrait",
+      },
+      {
+        src: "/images/projects/ansaroud-kesar-chai.webp",
+        alt: "AnsarOud Kesar Chai bottle flat-lay with saffron and tea leaves",
+        caption: "Kesar Chai · Flat-lay",
+      },
+      {
+        src: "/images/projects/ansaroud-coffret.jpg",
+        alt: "AnsarOud 4×10ml Discovery Coffret drawstring pouch and travel vials",
+        caption: "4×10ml Discovery Coffret",
+      },
+      {
+        src: "/images/projects/ansaroud-laila.webp",
+        alt: "AnsarOud Laila flacon editorial studio shot",
+        caption: "Laila · Studio Editorial",
+      },
+    ],
     websiteUrl: "https://ansaroud.com",
     repoUrl: "https://github.com/kibutsuji-muzan/demo-ansaroud",
     repoSlug: "kibutsuji-muzan/demo-ansaroud",
@@ -102,24 +176,42 @@ export const PROJECTS: ProjectItem[] = [
     title: "Wallzify",
     category: "Flutter App",
     summary:
-      "Developed a wallpaper application focused on rendering performance, responsive content browsing, and fluid mobile user experience.",
+      "Curated HD & 4K wallpaper Flutter app with category discovery, offline favorites, one-tap lock/home apply, and fluid dark-mode grids.",
     architecture:
-      "Built in Flutter with optimized image caching, lazy-loaded media grids, and clean state separation for smooth scroll performance.",
-    highlights: ["Image cache pipeline", "Smooth grid browsing", "Flutter UI"],
+      "Built in Flutter with REST-driven wallpaper feeds, disk LRU image caching, responsive multi-category cards, favorites persistence, and direct device wallpaper assignment.",
+    highlights: ["HD & 4K category feeds", "Offline favorites cache", "One-tap wallpaper apply"],
     stack: ["Flutter", "Dart", "REST APIs", "JSON"],
+    image: "/images/projects/wallzify-1.webp",
+    imageAlt: "Wallzify Flutter app categories screen showing Architecture, Animals, and Nature wallpapers",
+    gallery: [
+      {
+        src: "/images/projects/wallzify-1.webp",
+        alt: "Wallzify dark-mode categories browser",
+        caption: "Play Store · Category Browser",
+      },
+    ],
     repoUrl: "https://github.com/kibutsuji-muzan/wallzify",
     repoSlug: "kibutsuji-muzan/wallzify",
   },
   {
     id: "ecommerce-platform",
-    title: "Perfume & Clothing E-Commerce App",
-    category: "In Development",
+    title: "ScarvesKingdom Store",
+    category: "Web E-Commerce",
     summary:
-      "Currently developing an e-commerce platform with product catalog management, user interactions, and scalable full-stack architecture.",
+      "Apparel & scarves e-commerce platform built with PHP/Laravel catalog schemas, collection pages, ready-stock orders, and custom admin flows.",
     architecture:
-      "Designed around modular catalog schemas, authenticated user sessions, cart state management, and RESTful inventory endpoints.",
-    highlights: ["Catalog management", "User interactions", "Scalable architecture"],
-    stack: ["Next.js", "TypeScript", "Laravel", "PHP"],
+      "Modular full-stack storefront covering collection listings, detail views, private-label workflows, ready-stock order placement, and admin inventory management.",
+    highlights: ["Collection & SKU pages", "Ready-stock order flow", "Admin catalog manager"],
+    stack: ["PHP", "Laravel", "JavaScript", "CSS"],
+    image: "/images/projects/scarveskingdom-banner.webp",
+    imageAlt: "ScarvesKingdom crimson wool shawl editorial lookbook banner",
+    gallery: [
+      {
+        src: "/images/projects/scarveskingdom-banner.webp",
+        alt: "ScarvesKingdom crimson shawl collection lookbook",
+        caption: "Crimson Shawl Lookbook",
+      },
+    ],
     repoUrl: "https://github.com/kibutsuji-muzan/scarveskingdom",
     repoSlug: "kibutsuji-muzan/scarveskingdom",
   },
@@ -362,7 +454,7 @@ export const ACHIEVEMENTS_DECK: AchievementCard[] = [
     id: "prod-flutter",
     tag: "MOBILE",
     badge: "PRODUCTION APPS",
-    title: "Multiple Production Flutter Apps",
+    title: "Production Flutter Apps",
     detail:
       "Built and maintained scalable, user-facing Flutter mobile applications across vendor commerce, printing, and media.",
   },
